@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "tests": {
+    "driver-sync": "PASS: 815 sync assertions, including lost equalization, stale sync, AUX/HPD and timer wrap.",
+    "driver-fallback": "PASS: 30 fallback assertions; HBR2/HBR/RBR, cleanup order, sink cap, early error and unplug.",
+    "driver-crc-capture": "PASS: 88 fresh-CRC capture assertions; reset counter, wrap, zero CRC, stale data and every AUX failure.",
+    "driver-pd": "PASS: 17 inherited-DP assertions; clean boot, stale mode, ack/busy, timeout, refusal and timer wrap.",
+    "driver-link-budget": "PASS: 7 real 720p60 link-budget/TU assertions at all fallback rates.",
+    "driver-boot-detection": "PASS: 144 passive boot-detection assertions; packet/normal reads, waking controller, fault, charger, unreadable and unplug. No writes or resets."
+  },
+  "real_driver_helpers": true,
+  "hardware_validated": false,
+  "source_sha256": {
+    "bdk/display/tv/dpout.c": "dcbcd75f4e8b3f9761ad487a778b199f13ca2d775400f28f3ee6e1030b5f2050",
+    "bdk/display/tv/usbpd.c": "ca1df1c517c39cd70d750fd5d505230c4429784dfc863fe14d94d878fb774db9"
+  },
+  "inherited_from": "34.0.1; tested sources verified byte-identical"
+}

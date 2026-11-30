@@ -1,0 +1,11 @@
+HEKATE NOVA PRO v34.1 — INSTALLATEUR WINDOWS 1.7
+
+Choisir la lettre de la carte SD et installer. Standard pour une console normale ; 8GB expérimental uniquement pour une console physiquement modifiée en RAM. Les 159 fichiers sont intégrés et vérifiés, sans téléchargement supplémentaire. L'installateur ne partitionne pas la carte et n'injecte pas de payload.
+
+Les configurations, appairages, fonds d'écran, icônes et polices personnels sont conservés. Les fichiers remplacés sont sauvegardés dans nova-backups. Utiliser le payload v34.1 fourni.
+
+Réglages Nyx > Apparence > Disposition : choisir Tuiles, Carrousel, 5 tuiles verticales, Mosaïque, Panorama ou Dock console, puis Enregistrer et recharger. L'installation ne remplace pas la disposition enregistrée. Dans Dock console, choisir l'une des cinq icônes puis Ouvrir. Dans Mosaïque, l'assistant est la sixième tuile.
+
+Les correctifs TV de v34.0.1 sont inclus. Pour une connexion automatique, garder la détection automatique du dock activée et sauvegardée dans les réglages TV / Dock.
+
+Compilation ARM, en-têtes et 168 contrôles d'interface LVGL réels réussis sur PC, dont clics et choix en attente. Huit langues et tailles de texte 20/30/36 vérifiées. Installation complète et empreintes Standard / 8GB testées dans des dossiers temporaires. Aucun accès à une SD physique ni essai HDMI sur console effectué ici. Tester les nouvelles dispositions sur console.

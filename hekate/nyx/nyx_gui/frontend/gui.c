@@ -354,6 +354,8 @@ static void _disp_fb_present(uint32_t elapsed, uint32_t pixels)
 
 	/* LVGL calls this once after all dirty rectangles have been flushed.
 	 * Rotating the full frame per rectangle stalls input and scrolling. */
+	// Publish the shared source before either display engine consumes it.
+	gui_tv_present();
 	if (disp_init_done)
 		vic_compose_poll(gui_bluetooth_draw_poll);
 	else if (display_frame_ready)
@@ -363,7 +365,6 @@ static void _disp_fb_present(uint32_t elapsed, uint32_t pixels)
 	}
 	display_frame_dirty = false;
 	display_frame_ready = false;
-	gui_tv_present();
 }
 
 static touch_event_t touchpad;
@@ -2092,7 +2093,7 @@ failed_sd_mount:
 
 /* Both native home layouts use the Nova components and the original actions. */
 enum { HOME_ACTION_BOOT, HOME_ACTION_CONFIGS, HOME_ACTION_PAYLOADS,
-    HOME_ACTION_EMUMMC, HOME_ACTION_DIAGNOSTIC, HOME_ACTION_COUNT };
+    HOME_ACTION_EMUMMC, HOME_ACTION_DIAGNOSTIC, HOME_ACTION_INSTALLATION, HOME_ACTION_COUNT };
 static lv_obj_t *home_tabview;
 static lv_res_t _home_modern_activate(lv_obj_t *btn)
 {
@@ -2105,6 +2106,8 @@ static lv_res_t _home_modern_activate(lv_obj_t *btn)
 		return _create_mbox_payloads(btn);
 	case HOME_ACTION_EMUMMC:
 		return create_win_emummc_tools(btn);
+	case HOME_ACTION_INSTALLATION:
+		return nyx_nova_installation_wizard(btn);
 	case HOME_ACTION_DIAGNOSTIC:
 		if (home_tabview)
 		{
@@ -2120,6 +2123,8 @@ static void _create_tab_home(lv_theme_t *theme, lv_obj_t *parent)
 {
     (void)theme;
     if (n_cfg.home_layout == HOME_LAYOUT_CAROUSEL) nyx_nova_carousel(parent, _home_modern_activate);
+    else if (n_cfg.home_layout >= HOME_LAYOUT_COLUMNS && n_cfg.home_layout < HOME_LAYOUT_COUNT)
+        nyx_nova_home_layout(parent, _home_modern_activate, n_cfg.home_layout);
     else nyx_nova_home(parent, _home_modern_activate);
 }
 

@@ -1,0 +1,8 @@
+{
+  "result": "PASS: 69 TV lifecycle scenarios; no physical hardware exercised.",
+  "source_sha256": "444346eebee6923b964708716526d89d372b98bda83bd91cddadf392a7963fbe",
+  "hardware_validation": false,
+  "real_bdk_formatter": true,
+  "shared_ui_scanout": true,
+  "inherited_from": "34.0.1; tested sources verified byte-identical"
+}

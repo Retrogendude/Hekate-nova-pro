@@ -1,23 +1,23 @@
 # Hekate Nova Pro
 
-Personnalisation expérimentale de Hekate / Nyx : interface Nova, diagnostics matériels, personnalisation et prise en charge du dock et des Joy-Con sans fil. Projet non officiel ; les auteurs des composants d’origine conservent leurs droits et leur attribution.
+Interface personnalisée de Hekate / Nyx : interface Nova, diagnostics matériels, personnalisation et prise en charge du dock et des Joy-Con sans fil. Projet non officiel ; les auteurs des composants d’origine conservent leurs droits et leur attribution.
 
 ## Télécharger
 
-**[Préversion v34-alpha7 : fichiers et sources](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34-alpha7)** · [Toutes les versions](https://github.com/Retrogendude/Hekate-nova-pro/releases) · [Changelog complet](CHANGELOG.md) · [Notice d’utilisation](docs/NOTICE-UTILISATION.md)
+**[Version v34.1 : packs, installateur et sources](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1)** · [Toutes les versions](https://github.com/Retrogendude/Hekate-nova-pro/releases) · [Changelog complet](CHANGELOG.md) · [Notice d’utilisation](docs/NOTICE-UTILISATION.md)
 
-Cette préversion ajoute l’assistant d’installation et améliore le maintien de l’affichage TV. Elle corrige une coupure déclenchée par Nova alors que le dock recevait l’image. La stabilité sur console reste à confirmer. Les essais PC et retours console sont distingués dans les notes de chaque version.
+La v34.1 ajoute quatre dispositions d’accueil, soit six choix au total. Elle inclut les corrections du rafraîchissement TV pendant les opérations longues et de la détection au démarrage déjà docké. Les contrôles PC sont réussis ; le rendu et les corrections TV restent à confirmer sur console.
 
-![Halo à deux couleurs — rendu du code sur PC](docs/images/preview-v33.3/colors.png)
+![Quatre nouvelles dispositions — rendu du véritable code sur PC](docs/images/preview-v34.1/apercu-dispositions.png)
 
-[Corrections v34 alpha7](docs/changelogs/CHANGELOG-NOVA34-ALPHA7-fr.md) · [Corrections v33.3 et v33.2](docs/changelogs/CHANGELOG-NOVA33.3-fr.md) · [Guide RAM 8 Go](docs/RAM-8GO-V33.1.md) · [Notice actualisée](docs/NOTICE-UTILISATION.md)
+[Corrections v34.1](docs/changelogs/CHANGELOG-NOVA34.1-fr.md) · [Correctifs TV v34.0.1](docs/changelogs/CHANGELOG-NOVA34.0.1-fr.md) · [Corrections v33.3 et v33.2](docs/changelogs/CHANGELOG-NOVA33.3-fr.md) · [Guide RAM 8 Go](docs/RAM-8GO-V33.1.md) · [Notice actualisée](docs/NOTICE-UTILISATION.md)
 
 
 [Historique des nouvelles releases](docs/RELEASES-V33-V34.md) · [Changelogs en huit langues](docs/changelogs)
 
 ## Fonctions
 
-- Accueil Nova en tuiles ou carrousel, réglages répartis en onglets et fenêtres adaptées aux bandeaux.
+- Six dispositions d’accueil : Tuiles, Carrousel, 5 tuiles verticales, Mosaïque, Panorama et Dock console. Choix dans Réglages Nyx → Apparence → Disposition ; Enregistrer et recharger applique le choix.
 - Huit langues : anglais, français, espagnol, italien, russe, allemand, portugais et chinois simplifié ; polices SD et taille de texte réglable.
 - Couleurs indépendantes, palette avec aperçu, fond d’écran, transparence, icônes PNG et reflet de sélection désactivable.
 - Diagnostics natifs issus de HWTest-RCM : 42 entrées, rapports exportables, bilan par composant, contrôles interactifs et test RAM séparé avec retour à Hekate.
@@ -39,7 +39,7 @@ L’installateur Windows copie le pack sur la lettre SD choisie ; il ne partitio
 
 Le dossier hekate contient les sources Hekate / Nyx de l’instantané sélectionné. Les archives de sources d’origine restent jointes à chaque release, avec les scripts de compilation et de vérification associés. Elles conservent leur disposition historique et constituent la référence pour reproduire une ancienne livraison.
 
-Pour la v33.1, voir [BUILDING-V33.1.txt](BUILDING-V33.1.txt) : le diagnostic séparé utilise HWTest-RCM-nova33_1 et ses dépendances publiques HWTest-RCM-0.15. Dans le dépôt : entrer dans hekate puis utiliser les Makefiles du projet. Les outils requis comprennent devkitARM, devkitA64, GNU Make, Python 3 et un compilateur C natif pour les composants qui le nécessitent. Le compagnon HWTest-RCM-0.15 et les outils complémentaires sont conservés lorsqu’ils étaient présents dans l’archive. Voir BUILDING.txt et la notice de la version pour les particularités Windows.
+Pour la livraison actuelle, voir [BUILDING-V34.1.txt](BUILDING-V34.1.txt). Pour le compagnon de diagnostic, voir aussi [BUILDING-V33.1.txt](BUILDING-V33.1.txt) : le diagnostic séparé utilise HWTest-RCM-nova33_1 et ses dépendances publiques HWTest-RCM-0.15. Dans le dépôt : entrer dans hekate puis utiliser les Makefiles du projet. Les outils requis comprennent devkitARM, devkitA64, GNU Make, Python 3 et un compilateur C natif pour les composants qui le nécessitent. Le compagnon HWTest-RCM-0.15 et les outils complémentaires sont conservés lorsqu’ils étaient présents dans l’archive. Voir BUILDING.txt et la notice de la version pour les particularités Windows.
 
 Les répertoires de travail locaux, SDK et données de console ne sont pas importés. Les archives compilées sont des assets de Releases, pas des fichiers ZIP ajoutés à chaque commit Git.
 
@@ -60,7 +60,7 @@ Aucune affiliation avec Nintendo, CTCaer, Creased ou BlueKitchen n’est revendi
 
 ## Rapports TV
 
-La v34-alpha7 reste une préversion. Tester d’abord l’image permanente au démarrage puis après retrait/remise sur dock officiel. En cas de coupure, joindre les derniers `bootloader/tv-test/run-*.txt` et `last-run.txt`. L’alpha7 peut confirmer le flux par captures CRC fraîches lorsque l’indicateur de synchronisation du dock reste nul ; cela reste à valider sur console.
+La v34.1 comprend le tampon d’affichage partagé et la reprise automatique des v34.0 / v34.0.1. Tester plusieurs démarrages en laissant la console dans le dock officiel, puis la navigation et la progression du partitionnement / de la création emuMMC. La détection automatique doit être activée puis sauvegardée dans TV / Dock. En cas d’échec, joindre `bootloader/tv-test/last-run.txt` et les derniers `run-*.txt`, en précisant la version et le branchement. Le comportement physique de ces corrections reste à confirmer ; les contrôles PC ne remplacent pas cet essai.
 
 ## Rapports Bluetooth
 

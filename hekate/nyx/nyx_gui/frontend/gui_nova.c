@@ -26,8 +26,9 @@ static lv_action_t nova_quick_actions[4];
 static lv_obj_t *nova_quick_buttons[4];
 static lv_obj_t *nova_brand_button;
 static u32 nova_navigation_locks;
-static lv_obj_t *nova_grid_pages[3], *nova_home_icons[5], *nova_home_cards[5];
+static lv_obj_t *nova_grid_pages[3], *nova_home_icons[6], *nova_home_cards[6];
 static u32 nova_home_selected;
+static void nova_dock_focus(u32 index);
 static const char *const nova_navigation_names[] = {"hekate", "Accueil", "Outils", "Infos", "Réglages", "Diagnostic"};
 static const char *const nova_navigation_icons[] = {"info", "layout-grid", "wrench", "info", "settings-2", "activity"};
 
@@ -506,7 +507,7 @@ void nyx_nova_refresh_halos(void)
     for (u32 i = 0; i < 3; ++i) if (nova_grid_pages[i]) {
         nova_grid_ext *ext = lv_obj_get_ext_attr(nova_grid_pages[i]); nova_grid_select(nova_grid_pages[i], ext->selected);
     }
-    for (u32 i = 0; i < 5; ++i) {
+    for (u32 i = 0; i < ARRAY_SIZE(nova_home_cards); ++i) {
         if(nova_home_icons[i])nyx_nova_icon_select(nova_home_icons[i],i==nova_home_selected);
         if(nova_home_cards[i])nyx_nova_reflect(nova_home_cards[i],i==nova_home_selected);
     }
@@ -515,9 +516,10 @@ void nyx_nova_refresh_halos(void)
 /* Keep persisted effect/theme refreshes aligned with pointer selection. */
 void nyx_nova_home_focus(lv_obj_t *frame)
 {
-    for(u32 i=0;i<5;++i)if(nova_home_cards[i]==frame){
+    for(u32 i=0;i<ARRAY_SIZE(nova_home_cards);++i)if(nova_home_cards[i]==frame){
         nova_home_selected=i;
-        for(u32 j=0;j<5;++j)if(nova_home_cards[j])lv_cont_set_style(nova_home_cards[j],i==j?&nova_selected:&nova_panel);
+        if(n_cfg.home_layout==HOME_LAYOUT_DOCK&&i<5)nova_dock_focus(i);
+        for(u32 j=0;j<ARRAY_SIZE(nova_home_cards);++j)if(nova_home_cards[j])lv_cont_set_style(nova_home_cards[j],i==j?&nova_selected:&nova_panel);
         return;
     }
 }
@@ -572,10 +574,11 @@ static void nova_installation_home_button(lv_obj_t *page)
     lv_btn_set_style(button,LV_BTN_STYLE_REL,&nova_panel);lv_btn_set_style(button,LV_BTN_STYLE_PR,&nova_selected);
     lv_obj_set_size(button,430,104);lv_obj_set_pos(button,816,18);
     lv_btn_set_action(button,LV_BTN_ACTION_CLICK,nyx_nova_installation_wizard);
-    nyx_nova_icon_box(button,"settings-2",18,28,48,false);
+    nova_home_cards[5]=button;
+    nova_home_icons[5]=nyx_nova_icon_box(button,"settings-2",18,28,48,false);
     lv_obj_t *label=nyx_nova_text(button,"Automated installation assistant",84,14,326,NOVA_BODY);nyx_nova_fit_text(label,76);
     lv_obj_align(label,button,LV_ALIGN_IN_LEFT_MID,84,0);
-    nyx_nova_selectable(button,button,NULL);
+    nyx_nova_selectable(button,button,nova_home_icons[5]);
 }
 
 void nyx_nova_home(lv_obj_t *page, lv_action_t activate)
@@ -659,6 +662,131 @@ void nyx_nova_carousel(lv_obj_t *page, lv_action_t activate)
     lv_label_set_style(label, &carousel_ink);
     home_carousel.counter = nyx_nova_text(page, "", 34, 406, 62, NOVA_SMALL);
     nova_carousel_update();
+}
+
+/* Fixed home arrangements: no scrolling containers, extra timer or redraw loop.
+ * Reuse the same actions, PNG loader and full-card selection as the Nova home. */
+enum { NOVA_CARD_COLUMN, NOVA_CARD_GRID, NOVA_CARD_BANNER, NOVA_CARD_DOCK };
+static lv_obj_t *nova_arranged_card(lv_obj_t *page, u32 index, lv_action_t action,
+    int x, int y, int width, int height, u32 kind)
+{
+    const nova_item *item = &nova_reference_home[index];
+    bool selected = index == 0;
+    lv_obj_t *card = nyx_nova_panel(page, x, y, width, height);
+    nova_home_cards[index] = card;
+    lv_cont_set_style(card, selected ? &nova_selected : &nova_panel);
+    if (!index && kind != NOVA_CARD_DOCK) nyx_nova_launch_backdrop(card);
+    lv_obj_t *button = lv_btn_create(card, NULL);
+    lv_btn_set_fit(button, false, false); lv_btn_set_layout(button, LV_LAYOUT_OFF);
+    lv_btn_set_style(button, LV_BTN_STYLE_REL, &nova_clear);
+    lv_btn_set_style(button, LV_BTN_STYLE_PR, &nova_clear);
+    lv_obj_set_size(button, width, height); lv_obj_set_pos(button, 0, 0);
+    lv_obj_set_free_num(button, index); lv_btn_set_action(button, LV_BTN_ACTION_CLICK, action);
+    int size = kind == NOVA_CARD_COLUMN || kind == NOVA_CARD_BANNER ? 72 : 48;
+    int icon_x = kind == NOVA_CARD_COLUMN || kind == NOVA_CARD_DOCK ? (width - size) / 2 : 24;
+    int icon_y = kind == NOVA_CARD_DOCK ? 14 : kind == NOVA_CARD_COLUMN ? 34 : 24;
+    nova_home_icons[index] = nyx_nova_icon_box(card, item->icon, icon_x, icon_y, size, selected);
+    if (index < 5) nyx_nova_custom_icon(nova_home_icons[index], index);
+    int text_x = 24, text_y = 24, text_width = width - 48, title_height = 64;
+    if (kind == NOVA_CARD_COLUMN) { text_y = height / 2 - 52; title_height = 72; }
+    else if (kind == NOVA_CARD_BANNER) { text_x = 128; text_y = 28; text_width = width - 224; title_height = 48; }
+    else if (kind == NOVA_CARD_DOCK) { text_x = 16; text_y = 78; text_width = width - 32; title_height = 30; }
+    else { text_x = 88; text_width = width - 112; }
+    lv_obj_t *title = nyx_nova_text(card, item->title, text_x, text_y, text_width,
+        kind == NOVA_CARD_DOCK ? NOVA_SMALL : NOVA_TITLE);
+    nyx_nova_fit_text(title, title_height);
+    if (kind == NOVA_CARD_COLUMN || kind == NOVA_CARD_DOCK)
+        lv_label_set_align(title, LV_LABEL_ALIGN_CENTER);
+    if (kind != NOVA_CARD_DOCK) {
+        int description_y = kind == NOVA_CARD_COLUMN ? text_y + title_height + 18 : kind == NOVA_CARD_BANNER ? 94 : 104;
+        int description_x = kind == NOVA_CARD_BANNER ? 128 : 24;
+        int description_width = kind == NOVA_CARD_BANNER ? width - 224 : width - 48;
+        lv_obj_t *description = nyx_nova_text(card, item->description, description_x, description_y,
+            description_width, NOVA_SMALL);
+        lv_label_set_style(description, &nova_dim);
+        nyx_nova_fit_text(description, height - description_y - (kind == NOVA_CARD_COLUMN ? 64 : 22));
+        if (kind == NOVA_CARD_COLUMN) {
+            lv_label_set_align(description, LV_LABEL_ALIGN_CENTER);
+            nyx_nova_glyph(card, "arrow-up-right", (width - 24) / 2, height - 44, 24);
+        }
+    }
+    nyx_nova_selectable(button, card, nova_home_icons[index]);
+    nyx_nova_reflect(card, selected);
+    return button;
+}
+
+static struct {
+    u32 selected;
+    lv_obj_t *title, *description, *open, *art[5];
+} home_dock;
+
+static void nova_dock_focus(u32 index)
+{
+    if (index >= 5 || !home_dock.title || home_dock.selected == index) return;
+    home_dock.selected = index;
+    for (u32 i = 0; i < 5; i++) lv_obj_set_hidden(home_dock.art[i], i != index);
+    lv_label_set_text(home_dock.title, nova_reference_home[index].title);
+    lv_label_set_text(home_dock.description, nova_reference_home[index].description);
+    nyx_nova_fit_text(home_dock.title, 52); nyx_nova_fit_text(home_dock.description, 80);
+    lv_obj_set_free_num(home_dock.open, index);
+}
+
+static lv_res_t nova_dock_choose(lv_obj_t *button)
+{
+    u32 index = lv_obj_get_free_num(button);
+    if (index < 5) nyx_nova_home_focus(nova_home_cards[index]);
+    return LV_RES_OK;
+}
+
+void nyx_nova_home_layout(lv_obj_t *page, lv_action_t activate, u32 layout)
+{
+    nyx_nova_page(page, 1);
+    if (layout != HOME_LAYOUT_MOSAIC) nova_installation_home_button(page);
+    int area_width = LV_HOR_RES - 68, area_height = lv_obj_get_height(page) - 168;
+    if (layout == HOME_LAYOUT_COLUMNS) {
+        int width = (area_width - 4 * 16) / 5;
+        int left = (LV_HOR_RES - 5 * width - 4 * 16) / 2;
+        for (u32 i = 0; i < 5; i++)
+            nova_arranged_card(page, i, activate, left + i * (width + 16), 140, width, area_height, NOVA_CARD_COLUMN);
+    } else if (layout == HOME_LAYOUT_MOSAIC) {
+        int width = (area_width - 32) / 3, height = (area_height - 16) / 2;
+        for (u32 i = 0; i < 6; i++)
+            nova_arranged_card(page, i, activate, 34 + i % 3 * (width + 16), 140 + i / 3 * (height + 16), width, height, NOVA_CARD_GRID);
+    } else if (layout == HOME_LAYOUT_PANORAMA) {
+        int banner_height = 180, width = (area_width - 3 * 18) / 4;
+        nova_arranged_card(page, 0, activate, 34, 140, area_width, banner_height, NOVA_CARD_BANNER);
+        for (u32 i = 1; i < 5; i++)
+            nova_arranged_card(page, i, activate, 34 + (i - 1) * (width + 18), 140 + banner_height + 18,
+                width, area_height - banner_height - 18, NOVA_CARD_GRID);
+    } else if (layout == HOME_LAYOUT_DOCK) {
+        int width = (area_width - 4 * 16) / 5, row_height = 118;
+        int left = (LV_HOR_RES - 5 * width - 4 * 16) / 2;
+        int detail_height = area_height - row_height - 18;
+        lv_obj_t *detail = nyx_nova_panel(page, 34, 140, area_width, detail_height);
+        home_dock.selected = (u32)-1;
+        for (u32 i = 0; i < 5; i++) {
+            home_dock.art[i] = nyx_nova_panel(detail, 24, 24, 292, detail_height - 48);
+            lv_cont_set_style(home_dock.art[i], &nova_clear);
+            if (!i) nyx_nova_launch_backdrop(home_dock.art[i]);
+            lv_obj_t *icon = nyx_nova_icon_box(home_dock.art[i], nova_reference_home[i].icon, 98, 58, 96, false);
+            nyx_nova_custom_icon(icon, i);
+        }
+        home_dock.title = nyx_nova_text(detail, "", 356, 28, area_width - 388, NOVA_HEADING);
+        home_dock.description = nyx_nova_text(detail, "", 356, 96, area_width - 388, NOVA_BODY);
+        lv_label_set_style(home_dock.description, &nova_dim);
+        home_dock.open = lv_btn_create(detail, NULL);
+        lv_btn_set_fit(home_dock.open, false, false); lv_btn_set_layout(home_dock.open, LV_LAYOUT_OFF);
+        lv_obj_set_size(home_dock.open, 240, 48); lv_obj_set_pos(home_dock.open, 356, detail_height - 72);
+        lv_obj_set_free_num(home_dock.open, 0); lv_btn_set_action(home_dock.open, LV_BTN_ACTION_CLICK, activate);
+        lv_btn_set_style(home_dock.open, LV_BTN_STYLE_REL, &nova_primary);
+        lv_btn_set_style(home_dock.open, LV_BTN_STYLE_PR, &nova_primary);
+        lv_obj_t *label = nyx_nova_text(home_dock.open, "Open", 20, 10, 200, NOVA_BODY);
+        static lv_style_t ink; lv_style_copy(&ink, &nova_text[NOVA_BODY]); ink.text.color = LV_COLOR_HEX(0x0C1721);
+        lv_label_set_style(label, &ink); nyx_nova_fit_text(label, 28);
+        for (u32 i = 0; i < 5; i++)
+            nova_arranged_card(page, i, nova_dock_choose, left + i * (width + 16), 140 + detail_height + 18, width, row_height, NOVA_CARD_DOCK);
+        nova_dock_focus(0);
+    }
 }
 
 typedef struct { lv_btn_ext_t button; lv_obj_t *track, *knob, *power, *state; } nova_toggle_ext;

@@ -1,0 +1,19 @@
+HEKATE NOVA PRO v34.1 — quatre nouvelles dispositions d'accueil
+
+Six choix au total dans Réglages Nyx > Apparence > Disposition :
+- Tuiles : disposition Nova actuelle, avec une grande tuile Démarrer.
+- Carrousel : disposition existante.
+- 5 tuiles verticales : cinq colonnes côte à côte, de même largeur et hauteur, sans défilement.
+- Mosaïque : deux rangées de trois tuiles. L'assistant d'installation est la sixième tuile, sans bouton doublonné.
+- Panorama : large tuile Démarrer horizontale, puis quatre tuiles identiques en dessous.
+- Dock console : cinq raccourcis visibles sous une grande présentation de la fonction sélectionnée. Choisir une icône, puis Ouvrir. L'assistant reste accessible en haut.
+
+Choisir la disposition puis Enregistrer et recharger. Fermer sans sauvegarder conserve le choix précédent. Les anciennes valeurs Tuiles / Carrousel restent compatibles. Les nouvelles valeurs sont ajoutées ; la disposition enregistrée n'est pas forcée par l'installation.
+
+Les fonctions, le thème Nova, les fonds d'écran, les PNG personnalisés, les transparences, les couleurs et les contours de sélection sont conservés. Aucun nouveau défilement vertical ou service d'animation n'est ajouté. Le fond Launcher et sa petite icône restent distincts. Les huit langues sont prises en charge ; la police chinoise obligatoire est mise à jour pour les nouveaux caractères.
+
+Les correctifs TV de v34.0 et v34.0.1 sont inclus : image partagée pour les opérations longues, détection USB-C au démarrage déjà docké et reprises espacées. Le code Bluetooth, les opérations de stockage et les protections sont conservés.
+
+Installation : copier le pack complet ou utiliser l'installateur Windows, puis employer le payload v34.1 fourni. Configurations, appairages et personnalisations existants sont conservés. Standard pour une console normale ; 8GB expérimental uniquement pour une console physiquement modifiée en RAM. Aucun formatage nécessaire.
+
+Vérifications : compilation ARM et en-têtes ; 168 cas LVGL réels (six dispositions, huit langues, tailles 20/30/36 et sélecteur), clics, limites des tuiles, absence de chevauchement et choix en attente. 909 images de progression du chemin d'affichage TV vérifiées. Contrôles du service TV et du stockage hérités de v34.0.1 sur sources identiques vérifiées par empreinte. Aucun accès à une carte SD physique ni essai HDMI sur console effectué ici. Le rendu et l'utilisation sur console restent à confirmer.

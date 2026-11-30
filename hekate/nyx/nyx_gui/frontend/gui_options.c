@@ -891,8 +891,8 @@ static void _home_layout_notice(const char *text)
 
 static lv_res_t _home_layout_action(lv_obj_t *ddlist)
 {
-	home_layout_pending = lv_ddlist_get_selected(ddlist) == HOME_LAYOUT_CAROUSEL
-		? HOME_LAYOUT_CAROUSEL : HOME_LAYOUT_TILES;
+	u32 selected = lv_ddlist_get_selected(ddlist);
+	home_layout_pending = HOME_LAYOUT_NORMALIZE(selected);
 	return LV_RES_OK;
 }
 
@@ -933,8 +933,7 @@ static lv_res_t _create_window_home_layout(lv_obj_t *btn)
 {
 	(void)btn;
 	lv_theme_t *th = lv_theme_get_current();
-	home_layout_pending = n_cfg.home_layout == HOME_LAYOUT_CAROUSEL
-		? HOME_LAYOUT_CAROUSEL : HOME_LAYOUT_TILES;
+	home_layout_pending = HOME_LAYOUT_NORMALIZE(n_cfg.home_layout);
 	lv_obj_t *win = nyx_create_standard_window("Disposition de l'accueil", NULL);
 	lv_win_add_btn(win, NULL, SYMBOL_SAVE" Enregistrer & recharger", _save_home_layout);
 
@@ -945,7 +944,7 @@ static lv_res_t _create_window_home_layout(lv_obj_t *btn)
 
 	lv_obj_t *ddlist = lv_ddlist_create(win, NULL);
 	lv_ddlist_set_draw_arrow(ddlist, true);
-	lv_ddlist_set_options(ddlist, "Tuiles          \nCarrousel");
+	lv_ddlist_set_options(ddlist, HOME_LAYOUT_OPTIONS);
 	lv_ddlist_set_selected(ddlist, home_layout_pending);
 	lv_ddlist_set_action(ddlist, _home_layout_action);
 	lv_obj_set_pos(ddlist, 50, 95);

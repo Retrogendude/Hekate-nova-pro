@@ -393,7 +393,7 @@ int create_nyx_config_entry(bool force_unmount)
 		goto out;
 
 	// Invalid or corrupted values always fall back to the tiles layout.
-	if (n_cfg.home_layout != HOME_LAYOUT_CAROUSEL)
+	if (n_cfg.home_layout >= HOME_LAYOUT_COUNT)
 		n_cfg.home_layout = HOME_LAYOUT_TILES;
 	if (f_puts("\nhome_layout=", &fp) < 0)
 		goto out;

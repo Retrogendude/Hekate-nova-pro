@@ -1,0 +1,9 @@
+HEKATE NOVA PRO v34.1 — SOURCES
+
+Le répertoire hekate correspond aux sources compilées des packs v34.1. Le répertoire installer contient l’installateur Windows 1.7 et son manifeste d’inventaire. Les dépendances de diagnostic séparé, licences et crédits sont conservés.
+
+Compiler Hekate/Nyx depuis hekate avec ses Makefiles et devkitARM / GNU Make. Le compagnon HWTest-RCM requiert devkitA64 ; voir BUILDING-V33.1.txt et BUILDING.txt pour sa construction. La compilation Windows native utilisée pour cette livraison est décrite par build-tools/run_build_nova34_1.py. Les scripts incluent des chemins de travail à adapter à l’environnement local. Les toolchains installées ne sont pas incluses.
+
+Les outils build-tools/render_lvgl_preview_nova34_1.py et check_nova34_1_home.py exécutent le vrai code LVGL sur PC avec les entrées/sorties matérielles simulées. Les rapports verification/nova34_1-*.json précisent la portée des contrôles. Les sources du service TV, pilote et stockage sont identiques aux sources testées v34.0.1 ; le chemin de présentation a aussi été revérifié.
+
+Le générateur de police chinoise utilise le corpus et le fichier NotoSansCJKsc-Regular.otf sous licence OFL dans build-tools/nova33-language-resources. Les ressources et fontes compilées livrées ne sont pas des dumps de console. Aucun appairage, clé de console ou rapport utilisateur privé n’est inclus.

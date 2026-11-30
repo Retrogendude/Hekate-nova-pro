@@ -1,10 +1,12 @@
 {
-  "tag": "v32",
-  "source_archive": "hekate-nova-pro-v32-sources.zip",
-  "source_archive_sha256": "0730d79b2fc6d78dcb42e8bdf5bd4dd92bda3c0887c6c910c97f42f9e5368133",
-  "original_source_directory": "hekate-nova-pro-v32",
-  "repository_source_directory": "hekate",
-  "imported_on": "2026-11-14",
-  "original_commit_history": false,
-  "kind": "source-and-compiled-delivery"
+  "version": "34.1",
+  "source_archive": "hekate-nova-pro-v34.1-sources.zip",
+  "source_archive_sha256": "4b6286ace66c12ca903430137285bb1b5c165c1e6d8db936bd2f8df2a8ec8681",
+  "previous_main": "11e29909fc38716a4429348b4012bd03326d9eb4",
+  "publication_date": "2026-11-30",
+  "compiled": true,
+  "real_lvgl_cases": 168,
+  "hardware_validation": false,
+  "installer_version": "1.7",
+  "force_push": false
 }

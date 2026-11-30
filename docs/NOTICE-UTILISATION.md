@@ -1,18 +1,39 @@
 # Hekate Nova Pro — notice d’utilisation
 
-Guide pour la **bêta v33.1**, sur base Hekate 6.5.5 / Nyx 1.9.5. Mise à jour : 15 novembre 2026.
+Guide pour la **v34.1**, sur base Hekate 6.5.5 / Nyx 1.9.5. Mise à jour : 30 novembre 2026.
 
-[Paquet d’installation v33.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v33.1) · [Historique](../CHANGELOG.md) · [Notice technique de la v33.1](releases/v33.1.md)
+[Paquet d’installation v34.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1) · [Historique](../CHANGELOG.md) · [Notes de la v34.1](releases/v34.1.md)
 
 Nova s’utilise sur une console disposant déjà d’une méthode de démarrage compatible avec Hekate. La méthode de lancement dépend du modèle et de l’installation existante.
 
+## Choisir une disposition d’accueil
+
+Dans **Réglages Nyx → Apparence → Disposition**, choisir l’un des six boutons puis **Enregistrer et recharger**. Fermer sans enregistrer annule le choix en attente. Une mise à jour garde la disposition déjà enregistrée.
+
+| Disposition | Présentation |
+|---|---|
+| Tuiles | Grande tuile Démarrer et quatre raccourcis. |
+| Carrousel | Cartes horizontales avec commande Ouvrir. |
+| 5 tuiles verticales | Cinq colonnes de largeur et hauteur identiques, toutes visibles. |
+| Mosaïque | Deux rangées de trois tuiles ; l’assistant est la sixième tuile. |
+| Panorama | Grande tuile Démarrer horizontale, puis quatre raccourcis. |
+| Dock console | Cinq icônes sous un aperçu ; choisir l’icône, puis Ouvrir. |
+
+![Les quatre nouvelles dispositions, rendu du code sur PC](images/preview-v34.1/apercu-dispositions.png)
+
+L’assistant reste en haut pour les autres dispositions. Fonds, polices, couleurs, transparences et icônes personnalisées s’appliquent aux nouveaux agencements.
+
 ## Installation et premier démarrage
 
-1. Dans les fichiers de la [release v32](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v33.1), télécharger **hekate-nova-pro-v32.zip** et le décompresser sur l’ordinateur.
+**Installateur Windows 1.7** : télécharger `Hekate-Nova-Pro-v34.1-Installation-v1.7.exe`, sélectionner la lettre de la SD puis installer. Les fichiers remplacés sont sauvegardés et les préférences conservées. Utiliser ensuite le payload v34.1 fourni. L’installateur ne partitionne pas et n’injecte pas de payload.
+
+**Installation manuelle** :
+
+1. Dans les fichiers de la [release v34.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1), télécharger **hekate-nova-pro-v34.1.zip** et le décompresser sur l’ordinateur.
 2. Console éteinte, conserver une copie du dossier bootloader et des réglages de la carte SD.
 3. Copier les dossiers fournis **bootloader**, **fonts**, **wallpapers** et **icone** à la racine de la SD. Fusionner les dossiers existants et remplacer les fichiers livrés par la mise à jour.
 4. Conserver les configurations de démarrage, les fonds et polices personnels, ainsi que les fichiers privés d’appairage. Aucun formatage n’est nécessaire pour installer cette mise à jour.
-5. Utiliser **hekate_nova_pro_6.5.5_v32.bin** avec la méthode habituelle si elle nécessite un payload externe. Le fichier **bootloader/update.bin** correspondant est également fourni.
+5. Utiliser **hekate_nova_pro_6.5.5_v34_1.bin** avec la méthode habituelle si elle nécessite un payload externe. Le fichier **bootloader/update.bin** correspondant est également fourni.
 6. Remettre la SD dans la console et démarrer Nova. Le payload et le fichier bootloader/sys/nyx.bin doivent appartenir à un ensemble cohérent.
 
 Au premier lancement, le réglage de date et d’heure d’origine est accompagné du choix de langue. Le fond Carbon, les couleurs Nova et les fenêtres à 75 % de transparence sont les valeurs par défaut d’une nouvelle installation. Les préférences déjà enregistrées restent prioritaires lors d’une mise à jour.
@@ -30,7 +51,7 @@ Racine de la carte SD/
 │   ├── Lecture-fixe.nyxf
 │   └── MaPolice.nyxf          # facultatif
 ├── wallpapers/
-│   ├── Nova-Carbon.bmp
+│   ├── Nova-Carbon-Cyan.bmp
 │   └── MonFond.bmp            # facultatif
 └── icone/
     └── diagnostic.png        # exemple facultatif
@@ -62,7 +83,7 @@ Après une personnalisation, utiliser **Enregistrer et recharger** pour applique
 4. Dans **Réglages Nyx → Thèmes et couleurs → Fond et transparence**, sélectionner le fond souhaité.
 5. Ajuster l’opacité, puis choisir **Enregistrer et recharger**.
 
-Le fond **Nova-Carbon.bmp** est inclus. Les images sont recadrées et mises à l’échelle au chargement. Le sélecteur présente jusqu’à 32 fonds.
+Le fond **Nova-Carbon-Cyan.bmp** est inclus. Les images sont recadrées et mises à l’échelle au chargement. Le sélecteur présente jusqu’à 32 fonds.
 
 Les fenêtres et les icônes disposent de réglages d’opacité distincts :
 
@@ -215,3 +236,10 @@ L’installateur Windows x64 propose la lettre de la SD et copie le pack, sans p
 Le service TV est entretenu pendant les maintenances de copie/partitionnement et les attentes des boutons ; les rapports sont différés pour éviter les accès SD concurrents. Les replis HBR/RBR sont bornés. En alpha7, des captures CRC nouvelles, une source active, des compteurs valides sans erreur et des voies stables peuvent confirmer le flux lorsque SINK_STATUS reste nul. Le signal de TV branchée seul n’entraîne plus de commande Exit DP. Ces changements sont testés sur PC ; la stabilité alpha7 sur dock reste à confirmer.
 
 Tester d’abord une image permanente au démarrage et après retrait/remise sur dock officiel. En cas de coupure, conserver les derniers bootloader/tv-test/run-*.txt et last-run.txt avec la version et le branchement. Consulter [l’historique](RELEASES-V33-V34.md) pour les différences de chaque alpha.
+
+
+## v34.0 / v34.0.1 — affichage TV et démarrage déjà docké
+
+La v34.1 inclut ces deux correctifs. La TV lit directement l’image de l’interface pendant les opérations longues. La détection passive identifie le mode de lecture du contrôleur USB-C avant l’auto-démarrage ; après une série d’échecs, elle réessaie sans imposer de retrait, avec pauses de 10/30/60 secondes. Stop TV et VOL− gardent la priorité.
+
+Pour activer l’automatisme : **Réglages Nyx → TV / Dock → Détection automatique du dock**, puis sauvegarder. Cette préférence existante n’est pas forcée par la mise à jour. Tester plusieurs allumages en restant dans le dock officiel alimenté et relié en HDMI. En cas de problème, conserver les rapports de cette version. Les essais PC sont documentés dans la release ; la validation physique des corrections TV reste à effectuer.

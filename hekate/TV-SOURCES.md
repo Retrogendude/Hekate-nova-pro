@@ -107,3 +107,60 @@ Correction supplémentaire : SIGNAL_ON seul peut indiquer une TV connectée,
 pas un mode DP actif. run-026/028 refusent Exit DP avec DP=4182. La préparation
 n'envoie donc Exit DP que si DP_EN est réellement haut, et conserve l'attente
 d'acquittement pour ce cas. Les niveaux électriques restent inchangés.
+
+## V34.0 — surface d'affichage partagée (29 novembre 2026)
+
+L'utilisateur rapporte une image HDMI figée sur un ancien écran pendant le
+partitionnement et jusqu'à la fin de création emuMMC, alors que l'écran de la
+console évolue. Le même résultat est signalé en HDMI direct. Il n'est pas
+attribué au logiciel de capture.
+
+DC1 reçoit désormais NYX_FB2_ADDRESS (F6600000), la surface paysage 1280x720
+qui alimente déjà la rotation VIC vers l'écran console. La présentation ne
+dépend plus d'un tampon privé copié par la tâche TV. Les pixels sont publiés
+avec CLEAN_WAY avant la composition console ; CLEAN_PHY n'était pas adapté à
+un appel ne programmant aucune adresse physique. Le tampon commun n'est
+jamais alloué ni libéré par le service TV, et DC1 reste arrêté au transfert
+de contrôle. Les adresses mémoire Hekate ne sont pas déplacées :
+https://github.com/CTCaer/hekate/blob/master/bdk/memory_map.h
+
+La suppression de la copie réduit le travail CPU, mais la lecture directe
+d'une surface en cours de dessin n'est pas une garantie d'absence de tearing.
+Le test HDMI de cette modification reste nécessaire. Les tests PC vérifient
+55 scénarios du service, 909 images de progression avec fonctions réelles de
+dessin/présentation/maintenance, l'adresse et la durée de vie de la surface,
+et le maintien des garde-fous SD. Ils ne reproduisent pas le bus d'affichage
+physique et ne certifient pas le résultat sur TV.
+
+
+## V34.0.1 — démarrage déjà docké (29 novembre 2026)
+
+Le retour utilisateur indique une absence d'image au démarrage dans le dock,
+puis des retraits/insertions nécessaires. Deux fragilités vérifiables dans le
+code ont été traitées : le sondage passif utilisait le mode de lecture par
+défaut sans identifier celui du BM92T36, et un échec bloquait les tentatives
+automatiques jusqu'à une nouvelle insertion. Aucun rapport matériel de cette
+nouvelle session n'était accessible ici ; le lien avec ce cas reste à tester.
+
+Le sondage identifie maintenant le BM92T36 par fabricant et identifiant dans
+les deux modes de lecture, sans écrire de commande, lire les alertes ou
+toucher aux GPIO. Une erreur de lecture invalide le mode mis en cache. Un
+contrôleur endormi peut être reconnu au sondage suivant ; un chargeur, une
+lecture nulle ou un défaut ne sont pas assimilés à un dock valide.
+
+Après les trois tentatives espacées existantes, le mode automatique réarme
+une série après 10 s, puis 30 s, puis 60 s entre séries suivantes. La perte
+de HPD réarme aussi la détection, sans imposer un retrait. Stop TV et VOL−
+annulent la reprise jusqu'à un retrait réel ou une réactivation explicite.
+Une option désactivée annule les reprises automatiques. Un défaut électrique
+ne relance pas la négociation. Les transferts exclusifs suspendent le service
+et les rapports restent différés pendant les opérations SD ; une reprise ne
+peut pas écraser un journal encore en attente de sauvegarde.
+
+Contrôles PC : 69 scénarios du service TV, dont 14 cas supplémentaires ;
+144 assertions sur les vraies fonctions de lecture/détection avec bus simulé,
+957 assertions de synchronisation/repli/CRC/DP et 909 images de progression.
+Compilation et en-têtes contrôlés, sources du stockage inchangées vérifiées
+par empreinte. Aucun HDMI physique ni accès à une SD réelle effectué ici.
+Les pauses évitent une boucle de négociation intensive ; aucune réinitialisation
+forcée du PD ni modification des niveaux électriques n'est ajoutée.

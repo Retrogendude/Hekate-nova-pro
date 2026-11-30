@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "result": "PASS: 909 progress frames across 9 partition/emuMMC phases; actual rectangle drawing, frame publication and maintenance; no task scheduler or physical storage.",
+  "physical_hardware": false,
+  "shared_scanout_address": "0xf6600000",
+  "shared_surface_bytes": 3686400,
+  "frame_alignment_checked": true,
+  "source_sha256": {
+    "nyx/nyx_gui/frontend/gui.c": "33c4c98a28fb56bba5a776a36fc1cd0274efd353f6fe76a411263c462a004be4",
+    "nyx/nyx_gui/frontend/gui_tv.c": "444346eebee6923b964708716526d89d372b98bda83bd91cddadf392a7963fbe",
+    "nyx/nyx_gui/gfx/gfx.c": "6525c6a58a64db68bc4ee9f443bfe72f5b51351d157dc734accde5fe7d21b83f"
+  }
+}

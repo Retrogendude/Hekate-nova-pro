@@ -1,9 +1,10 @@
-# Releases v33 à v34 alpha7
+# Releases Hekate Nova Pro
 
 Instantanés de développement publiés depuis les archives conservées. Les tags ajoutés ne reconstituent pas les dates de développement originales. La v33.1 et tous les tags précédents sont conservés.
 
 | Version | Évolution | Sources et téléchargements |
 |---|---|---|
+| v34.1 | Quatre dispositions et correctifs TV v34.0 / v34.0.1 inclus. | [Release](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1) · [Sources](https://github.com/Retrogendude/Hekate-nova-pro/tree/v34.1/hekate) |
 | v33 | Chinois simplifié, police dédiée, ressources et options de démarrage visibles. Première bêta historique, remplacée par les versions suivantes. | [Release](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v33) · [Source](https://github.com/Retrogendude/Hekate-nova-pro/tree/v33/hekate) |
 | v33.2 | Contours de sélection complets sur les tuiles et options actives, dont Sauvegarde, Restauration et Outils USB. Version historique remplacée par la v33.3. | [Release](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v33.2) · [Source](https://github.com/Retrogendude/Hekate-nova-pro/tree/v33.2/hekate) |
 | v33.3 | Halo à deux couleurs avec aperçu et sauvegarde, et corrections des contours de la v33.2. | [Release](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v33.3) · [Source](https://github.com/Retrogendude/Hekate-nova-pro/tree/v33.3/hekate) |

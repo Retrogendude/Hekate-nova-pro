@@ -45,6 +45,13 @@ typedef struct _hekate_config
 
 #define HOME_LAYOUT_TILES    0
 #define HOME_LAYOUT_CAROUSEL 1
+#define HOME_LAYOUT_COLUMNS  2
+#define HOME_LAYOUT_MOSAIC   3
+#define HOME_LAYOUT_PANORAMA 4
+#define HOME_LAYOUT_DOCK     5
+#define HOME_LAYOUT_COUNT    6
+#define HOME_LAYOUT_NORMALIZE(value) ((value) < HOME_LAYOUT_COUNT ? (value) : HOME_LAYOUT_TILES)
+#define HOME_LAYOUT_OPTIONS "Tiles\nCarousel\nFive columns\nMosaic\nPanorama\nConsole dock"
 
 typedef struct _nyx_config
 {

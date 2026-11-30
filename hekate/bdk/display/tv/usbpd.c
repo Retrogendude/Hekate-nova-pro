@@ -121,6 +121,7 @@ static const char *s_lastcmd[8] = {
  * which one the chip answers here and the rest follows it; the profile
  * and message buffers are longer than normal mode carries anyway. */
 static bool s_normal_mode;
+static bool s_read_mode_valid;
 
 static int _rd(u8 reg, void *buf, u32 n)
 {
@@ -238,25 +239,59 @@ static u32 _read_pdos(u32 *mv, u32 *ma, u32 *raw)
     return n;
 }
 
+/* Passive startup detection runs before pd_snapshot(). Identify the transfer
+ * mode here too, otherwise a controller answering only normal short reads
+ * never reaches the automatic handshake. Reads only: no alert consumption,
+ * GPIO changes, reset or command writes. Let later polls handle waking chips. */
+static int _identify_read_mode(void)
+{
+    bool original = s_normal_mode;
+    for (u32 attempt = 0; attempt < 2; attempt++) {
+        u8 wake[2], man[2], dev[2];
+        s_normal_mode = attempt ? !original : original;
+        _rd(FW_TYPE_REG, wake, sizeof(wake));
+        int r = _rd(MAN_ID_REG, man, sizeof(man));
+        r |= _rd(DEV_ID_REG, dev, sizeof(dev));
+        if (!r && (man[0] | (u16)man[1] << 8) == 0x04B5 &&
+                  (dev[0] | (u16)dev[1] << 8) == 0x03B0) {
+            s_read_mode_valid = true;
+            return 0;
+        }
+    }
+    s_normal_mode = original;
+    s_read_mode_valid = false;
+    return 1;
+}
+
 int pd_dock_attached(bool *inserted, bool *official_dock)
 {
     u8 status[2], pdos[29];
     *inserted = false;
     *official_dock = false;
+    if (!s_read_mode_valid && _identify_read_mode())
+        return 1;
     int r = _rd(STATUS1_REG, status, sizeof(status));
-    if (r)
+    if (r) {
+        s_read_mode_valid = false;
         return r;
+    }
     *inserted = ((status[0] | status[1] << 8) & PD_S1_INSERT) != 0;
     if (!*inserted) {
         u8 id[2];
         r = _rd(DEV_ID_REG, id, sizeof(id));
-        if (r)
+        if (r) {
+            s_read_mode_valid = false;
             return r;
+        }
         // All-zero replies from an unresponsive controller are not an unplug.
-        if ((id[0] | (u16)id[1] << 8) != 0x03B0)
+        if ((id[0] | (u16)id[1] << 8) != 0x03B0) {
+            s_read_mode_valid = false;
             return 1;
+        }
         return 0;
     }
+    if ((status[0] | (u16)status[1] << 8) & PD_S1_FAULT_MASK)
+        return 0;
     r = _rd(READ_PDOS_SRC_REG, pdos, sizeof(pdos));
     if (r)
         return r;
@@ -310,6 +345,7 @@ void pd_snapshot(pd_snapshot_t *s, bool read_alert)
         s->ok = !s->rc && s->man_id == 0x4B5 && s->dev_id == 0x3B0;
     }
     s->normal_mode = s_normal_mode;
+    s_read_mode_valid = s->ok;
     if (!s->ok)
         return;
     s->fw_rev    = _rd16(FW_REVISION_REG);

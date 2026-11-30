@@ -1,5 +1,28 @@
 # Changelog Hekate Nova Pro
 
+## v34.1 — 30 novembre 2026
+
+Quatre nouvelles dispositions d’accueil et les correctifs TV des v34.0 / v34.0.1, sur base Hekate 6.5.5 / Nyx 1.9.5.
+
+## Nouvelles dispositions
+
+- **5 tuiles verticales** : cinq colonnes de même largeur, toutes visibles.
+- **Mosaïque** : deux rangées de trois tuiles, avec l’assistant d’installation en sixième position.
+- **Panorama** : une grande tuile Démarrer horizontale, puis quatre raccourcis.
+- **Dock console** : cinq icônes sous un grand aperçu ; choisir une fonction puis **Ouvrir**.
+
+Tuiles et Carrousel restent disponibles, soit six choix. Sélection : **Réglages Nyx → Apparence → Disposition → Enregistrer et recharger**. Le thème Nova, les PNG, le fond Launcher, les transparences et les contours sont conservés. Aucun défilement vertical supplémentaire. Nouveaux textes dans les huit langues et police chinoise dédiée mise à jour.
+
+## Correctifs TV inclus
+
+- **v34.0** : la TV lit directement le tampon d’image de l’interface ; suppression de la copie privée dépendante des tâches pendant le partitionnement et la création emuMMC. Publication du cache avant la rotation console.
+- **v34.0.1** : identification du mode de lecture USB-C avant l’auto-démarrage lorsque la console est déjà dans le dock. Après échec, reprises espacées sans retrait : jusqu’à trois tentatives par série, puis pauses de 10/30/60 secondes.
+- Reprise après perte du signal TV, arrêt manuel / VOL− prioritaires et absence de reset PD forcé. Activer puis sauvegarder **Détection automatique du dock** dans les réglages TV / Dock pour conserver ce choix au redémarrage.
+
+
+[Release et vérifications](docs/releases/v34.1.md) · [Huit langues](docs/changelogs)
+
+
 # Hekate Nova Pro v34-alpha7 — préversion
 
 Validation alternative par captures CRC fraîches quand SINK_STATUS reste nul, avec source active et voies stables. Ne pas envoyer Exit DP pour une TV simplement détectée. Stabilité TV à confirmer sur console.

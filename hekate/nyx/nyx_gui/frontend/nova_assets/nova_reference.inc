@@ -5,6 +5,7 @@ static const nova_item nova_reference_home[] = {
 {"payloads","Payloads","Ouvrir un outil depuis la carte microSD.","folder-open"},
 {"emummc","emuMMC","Gérer la copie du système sur la carte SD.","database"},
 {"diag","Diagnostic","Explorer les contrôles matériels.","activity"},
+{"install","Automated installation assistant","Set up SD partitions and emuMMC step by step.","settings-2"},
 };
 static const nova_item nova_reference_tools[] = {
 {"backup","Sauvegarde eMMC","Créer une sauvegarde du stockage.","hard-drive-download"},

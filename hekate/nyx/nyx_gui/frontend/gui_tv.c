@@ -26,7 +26,6 @@ static struct {
     dpout_sink_t sink;
     dpout_video_t video;
     pd_snapshot_t snap;
-    void *allocation;
     u32 *fb;
     u32 started, log_size;
     bpmp_freq_t clock;
@@ -37,6 +36,8 @@ static struct {
     u32 auto_since, auto_poll_at, auto_samples, auto_errors, service_at;
     bool cooperative, servicing, report_pending, retry_pending, retry_start;
     u32 retry_at,retry_delay,retries_left;
+    bool recovery_pending, automatic;
+    u32 recovery_at, recovery_delay, recovery_rounds;
     u32 hpd_mux;
     u8 rails[2];
     int dirty_first, dirty_last;
@@ -96,16 +97,22 @@ static void _auto_poll(void)
     tv.auto_errors = 0;
     if (!inserted) {
         tv.auto_attempted = false;
+        tv.recovery_pending = false;
+        tv.recovery_rounds = 0;
         tv.auto_samples = 0;
         return;
     }
-    if (!dock || tv.auto_attempted) {
+    if (tv.recovery_pending && (u32)(now - tv.recovery_at) >= tv.recovery_delay) {
+        tv.recovery_pending = false;
+        tv.auto_attempted = false;
+    }
+    if (!dock || tv.auto_attempted || tv.report_pending) {
         tv.auto_samples = 0;
         return;
     }
     if (++tv.auto_samples >= 2) {
         tv.auto_samples = 0;
-        tv.auto_attempted = true; // One automatic attempt per physical insertion.
+        tv.auto_attempted = true;
         _begin(true);
     }
 }
@@ -117,6 +124,8 @@ void gui_tv_auto_configure(void)
     tv.auto_attempted = false;
     tv.auto_samples = 0;
     tv.auto_errors = 0;
+    tv.recovery_pending = false;
+    tv.recovery_rounds = 0;
     tv.auto_since = tv.auto_poll_at = get_tmr_ms();
     if (_auto_enabled() && !tv.task)
         tv.task = lv_task_create(_tick, 40, LV_TASK_PRIO_MID, NULL);
@@ -224,7 +233,7 @@ static bool _save(void)
 
 static void _stop(void)
 {
-    // Stop DMA before freeing its framebuffer, including partial starts.
+    // Stop scanout before releasing the session or handing the UI buffer off.
     tv.mirrored = false;
     gui_tv_screen_configure();
     if (tv.clock_saved)
@@ -249,9 +258,6 @@ static void _stop(void)
         tv.clock_saved = false;
     }
     tv.running = false;
-    if (tv.allocation)
-        free(tv.allocation);
-    tv.allocation = NULL;
     tv.fb = NULL;
     if (!tv.win && tv.task && !_auto_enabled()) {
         lv_task_del(tv.task);
@@ -261,8 +267,9 @@ static void _stop(void)
 
 void gui_tv_shutdown(bool save_report)
 {
-    bool was_active = tv.running || tv.mirrored || tv.clock_saved;
+    bool was_active = tv.running || tv.mirrored || tv.clock_saved || tv.retry_pending || tv.recovery_pending;
     tv.report_pending=false;tv.retry_pending=false;tv.retries_left=0;
+    tv.recovery_pending = false;
     tv.resume_arm |= was_active && n_cfg.tv_auto == 1;
     tv.auto_suspended = true;
     if (was_active)
@@ -298,18 +305,19 @@ void gui_tv_dirty(int y1, int y2)
     if (y2 > tv.dirty_last) tv.dirty_last = y2;
 }
 
-/* Called only after the completed LVGL frame has been presented. No UI or SD access. */
+/* DC1 scans the same landscape buffer that feeds the console's VIC rotation.
+ * A storage callback may block the task scheduler for minutes: the TV must
+ * not depend on a separate heap-buffer copy or on the 40 ms service task.
+ * Publish completed CPU drawing to both display engines. CLEAN_PHY requires
+ * a programmed physical cache address; this API takes none, so clean ways. */
 void gui_tv_present(void)
 {
     if(!tv.mirrored||!tv.fb)return;
-        if (tv.dirty_last >= tv.dirty_first) {
-            u32 first = tv.dirty_first * 1280;
-            u32 count = (tv.dirty_last - tv.dirty_first + 1) * 1280;
-            memcpy(tv.fb + first, (u32 *)NYX_FB2_ADDRESS + first, count * 4);
-            bpmp_mmu_maintenance(BPMP_MMU_MAINT_CLEAN_PHY, false);
-            tv.dirty_first = 720;
-            tv.dirty_last = -1;
-        }
+    if (tv.dirty_last >= tv.dirty_first) {
+        bpmp_mmu_maintenance(BPMP_MMU_MAINT_CLEAN_WAY, false);
+        tv.dirty_first = 720;
+        tv.dirty_last = -1;
+    }
 }
 
 /* Safe from synchronous copy loops and physical-button waits. No LVGL scheduler. */
@@ -327,7 +335,20 @@ void btn_wait_service(void){gui_tv_service();}
 /* Bounded restarts of the existing handshake; never force-reset the PD chip. */
 static void _retry(void)
 {
-    if(!tv.retries_left||tv.auto_suspended||(tv.dock.s1&PD_S1_FAULT_MASK)||(tv.snap.status1&PD_S1_FAULT_MASK))return;
+    if(tv.auto_suspended||(tv.dock.s1&PD_S1_FAULT_MASK)||(tv.snap.status1&PD_S1_FAULT_MASK))return;
+    if (!tv.retries_left) {
+        if (_auto_enabled()) {
+            /* Keep watching an already docked console after a failed batch.
+             * Back off instead of requiring a physical unplug, and never let
+             * this override Stop TV, VOL-, a fault or an exclusive handoff. */
+            tv.recovery_delay = tv.recovery_rounds == 0 ? 10000 : tv.recovery_rounds == 1 ? 30000 : 60000;
+            if (tv.recovery_rounds < 2) tv.recovery_rounds++;
+            tv.recovery_at = get_tmr_ms();
+            tv.recovery_pending = true;
+            _log("Automatic TV detection will retry after cooldown; no unplug required.");
+        }
+        return;
+    }
     tv.retry_delay=tv.retries_left==2?1500:3000;tv.retries_left--;
     tv.retry_at=get_tmr_ms();tv.retry_pending=true;
     if(!tv.task)tv.task=lv_task_create(_tick,40,LV_TASK_PRIO_MID,NULL);
@@ -344,14 +365,19 @@ static void _tick(void *param)
     }
     if(tv.retry_pending&&!tv.running&&!tv.mirrored){
         if(btn_read_vol()&BTN_VOL_DOWN){_cancel(NULL);return;}
+        if (tv.automatic && !_auto_enabled()) {
+            tv.retry_pending = false;
+            tv.retries_left = 0;
+            return;
+        }
         if(tv.report_pending||((u32)(get_tmr_ms()-tv.retry_at)<tv.retry_delay))return;
         bool inserted=false,dock=false;
         bpmp_freq_t clock=bpmp_fid_current;bpmp_clk_rate_set(BPMP_CLK_NORMAL);
         int r=pd_dock_attached(&inserted,&dock);bpmp_clk_rate_set(clock);
-        if(r){tv.retry_pending=false;tv.retries_left=0;return;} /* No reset or busy retry loop on an unreadable controller. */
+        if(r){tv.retry_pending=false;tv.retries_left=0;_retry();return;} /* Passive probes back off; never reset an unreadable controller. */
         tv.retry_pending=false;
-        if(!inserted||!dock){tv.retries_left=0;return;}
-        tv.retry_start=true;_begin(false);tv.retry_start=false;return;
+        if(!inserted||!dock){tv.retries_left=0;if(inserted)_retry();else{tv.auto_attempted=false;tv.recovery_rounds=0;}return;}
+        tv.retry_start=true;_begin(tv.automatic);tv.retry_start=false;return;
     }
     if ((tv.running || tv.mirrored) && (btn_read_vol() & BTN_VOL_DOWN)) {
         _cancel(NULL);
@@ -362,6 +388,7 @@ static void _tick(void *param)
         if (!dpout_hpd()) {
             _log("HPD lost: stopping video and dock session.");
             _stop();
+            _retry();
             _save();
             _show("TV disconnected. Output stopped. Start it again after docking.");
             return;
@@ -370,8 +397,10 @@ static void _tick(void *param)
         return;
     }
     if (!tv.running) {
-        if (_auto_enabled() && (btn_read_vol() & BTN_VOL_DOWN))
+        if (_auto_enabled() && (btn_read_vol() & BTN_VOL_DOWN)) {
             tv.auto_attempted = true;
+            tv.recovery_pending = false;
+        }
         _auto_poll();
         return;
     }
@@ -379,9 +408,9 @@ static void _tick(void *param)
     if ((u32)(get_tmr_ms() - tv.started) >= TV_RUN_LIMIT_MS) {
         _log("Session timeout after 45 seconds.");
         _stop();
+        _retry();
         _save();
         _show("Dock negotiation timed out. Check power and HDMI, then start again.");
-        _retry();
         return;
     }
     dock_step(&tv.dock);
@@ -396,9 +425,9 @@ static void _tick(void *param)
         s_printf(tv.message, nyx_tr("Failed at %s\n%s"), tv.dock.failed_at, tv.dock.fail);
         _log(tv.message);
         _stop();
+        _retry();
         _save();
         _show(tv.message);
-        _retry();
         return;
     }
     if (tv.dock.state != DOCK_DONE)
@@ -406,9 +435,9 @@ static void _tick(void *param)
     if (!tv.dock.dp_on || !tv.dock.hpd) {
         _log("Handshake ended without DisplayPort + HPD; no video attempted.");
         _stop();
+        _retry();
         _save();
         _show("No TV signal after negotiation. Check the dock and HDMI connection.");
-        _retry();
         return;
     }
     int r = dpout_aux_init();
@@ -417,8 +446,8 @@ static void _tick(void *param)
     if (r) {
         s_printf(tv.message, nyx_tr("AUX/DPCD failed (%d): %s"), r, tv.sink.why);
     } else {
-        memcpy(tv.fb, (void *)NYX_FB2_ADDRESS, NYX_FB_SZ);
-        bpmp_mmu_maintenance(BPMP_MMU_MAINT_CLEAN_PHY, false);
+        bpmp_mmu_maintenance(BPMP_MMU_MAINT_CLEAN_WAY, false);
+        _log("TV scanout uses the live Nyx UI framebuffer; no separate frame copy.");
         r = dpout_video_start(&tv.video, &tv.sink, (u32)tv.fb);
         s_printf(tv.message, nyx_tr(
                  "1280x720 / 60 Hz: %s\nTV: %s %s\nLink: %d lanes, %s\n%s\n\n"
@@ -432,6 +461,7 @@ static void _tick(void *param)
         _stop();
     } else {
         tv.retry_pending=false;tv.retries_left=0;
+        tv.recovery_pending=false;tv.recovery_rounds=0;
         tv.mirrored = true;
         tv.dirty_first = 0;
         tv.dirty_last = 719;
@@ -439,9 +469,9 @@ static void _tick(void *param)
         bpmp_clk_rate_set(tv.clock);
         gui_tv_screen_configure();
     }
+    if(r)_retry();
     bool saved = _save();
     _show(tv.message);
-    if(r)_retry();
     _log(saved ? "Report saved to SD." : tv.report_pending ? "Report deferred until storage operation completes." : "Report not saved (SD unavailable or write failed).");
 }
 
@@ -459,7 +489,8 @@ static lv_res_t _begin(bool automatic)
         _show("Switch Lite does not support TV output.");
         return LV_RES_OK;
     }
-    if(!tv.retry_start){tv.retry_pending=false;tv.retries_left=2;}
+    if(!tv.retry_start){tv.retry_pending=false;tv.retries_left=2;tv.automatic=automatic;}
+    tv.recovery_pending = false;
     tv.auto_attempted = true;
     tv.log_size = 0;
     tv.log_full = false;
@@ -480,11 +511,13 @@ static lv_res_t _begin(bool automatic)
     tv.hpd_oe = (GPIO(0x710) & GPIO_PIN_1) != 0;
     tv.pad_saved = true;
     pd_snapshot(&tv.snap, false);
-    s_printf(tv.message, "BM92T36 ok=%d man=%04X dev=%04X status1=%04X status2=%04X dp=%04X",
-             tv.snap.ok, tv.snap.man_id, tv.snap.dev_id, tv.snap.status1, tv.snap.status2, tv.snap.dp_status);
+    s_printf(tv.message, "BM92T36 ok=%d man=%04X dev=%04X status1=%04X status2=%04X dp=%04X read_mode=%s recovery_round=%d",
+             tv.snap.ok, tv.snap.man_id, tv.snap.dev_id, tv.snap.status1, tv.snap.status2, tv.snap.dp_status,
+             tv.snap.normal_mode ? "normal" : "packet", tv.recovery_rounds);
     _log(tv.message);
     if (!tv.snap.ok) {
         _stop();
+        _retry();
         _save();
         _show("BM92T36 did not respond. No automatic reset was performed.");
         return LV_RES_OK;
@@ -493,20 +526,13 @@ static lv_res_t _begin(bool automatic)
         i2c_recv_buf_small(&tv.rails[1], 1, I2C_5, MAX77620_I2C_ADDR, MAX77620_REG_LDO8_CFG)) {
         _log("Cannot preserve DP regulator state; test cancelled.");
         _stop();
+        _retry();
         _save();
         _show("Video power state could not be read. TV start cancelled.");
         return LV_RES_OK;
     }
     tv.rails_saved = true;
-    tv.allocation = malloc(NYX_FB_SZ + 4095);
-    if (!tv.allocation) {
-        _log("No memory for TV framebuffer.");
-        _stop();
-        _save();
-        _show("Not enough memory for TV output.");
-        return LV_RES_OK;
-    }
-    tv.fb = (u32 *)ALIGN((u32)tv.allocation, 4096);
+    tv.fb = (u32 *)NYX_FB2_ADDRESS;
     dpout_set_logger(_log);
     dpout_lane_test(false, false);
     dock_start(&tv.dock);
@@ -524,6 +550,7 @@ static lv_res_t _start(lv_obj_t *btn)
 static lv_res_t _cancel(lv_obj_t *btn)
 {
     tv.retry_pending=false;tv.retries_left=0;
+    tv.recovery_pending=false;tv.recovery_rounds=0;
     tv.auto_attempted = true;
     tv.auto_samples = 0;
     if (!tv.log_size) {

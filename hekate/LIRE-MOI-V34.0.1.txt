@@ -1,0 +1,15 @@
+HEKATE NOVA PRO v34.0.1 — démarrage automatique dans le dock
+
+Correction ciblée du démarrage lorsque la console est déjà posée dans le dock officiel, et de la reprise après un échec transitoire.
+
+- Détection passive du mode de lecture du contrôleur USB-C avant le lancement automatique. La lecture ne dépend plus d'une première ouverture manuelle du menu TV. Aucun reset ou commande de négociation n'est envoyé par cette détection.
+- Une série comporte au maximum trois tentatives espacées. Si elle échoue, la détection automatique se réarme après 10 s, puis 30 s, puis 60 s entre les séries suivantes, sans exiger de retirer la console. Un contrôleur temporairement illisible ne bloque plus définitivement la reprise.
+- Reprise de la détection après perte de signal TV, même si la console reste dans le dock. Arrêt TV / VOL−, désactivation de la détection automatique, défaut électrique et transfert exclusif de matériel restent prioritaires.
+- Le correctif de v34.0 est conservé : TV et écran console utilisent la même image d'interface pendant le partitionnement et la création emuMMC. Aucun changement visuel ou des réglages de partitions.
+- Les rapports ajoutent le mode de lecture et le cycle de reprise. Les écritures TV restent différées quand une opération de stockage utilise la SD.
+
+Installation : utiliser le pack complet et son payload v34.0.1. Les préférences existantes ne sont pas écrasées. Dans Réglages Nyx > TV / Dock, activer « Détection automatique du dock » puis sauvegarder le choix avant de redémarrer. L'installation ne force pas cette préférence.
+
+Essai attendu : laisser la console dans le dock avec alimentation et HDMI branchés, l'éteindre puis la rallumer plusieurs fois, sans débrancher. Vérifier ensuite un retrait/retour sur le dock et l'arrêt par VOL−. Après un échec transitoire, laisser le temps à la reprise espacée. En cas de problème, transmettre bootloader/tv-test/last-run.txt de v34.0.1.
+
+Compilation ARM, scénarios du service TV, lectures du contrôleur simulées, synchronisation vidéo et 909 images de progression contrôlés sur PC. Aucun essai HDMI physique ni écriture sur carte SD réelle effectué ici : résultat à confirmer sur console. Standard pour consoles normales ; 8GB expérimental réservé aux consoles physiquement modifiées en RAM.

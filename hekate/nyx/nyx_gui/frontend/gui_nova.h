@@ -29,6 +29,7 @@ void nyx_nova_diagnostic_result(void);
 lv_res_t nyx_nova_grid_open(lv_obj_t *button);
 void nyx_nova_home(lv_obj_t *page, lv_action_t activate);
 void nyx_nova_carousel(lv_obj_t *page, lv_action_t activate);
+void nyx_nova_home_layout(lv_obj_t *page, lv_action_t activate, u32 layout);
 void nyx_nova_about(lv_obj_t *page);
 lv_obj_t *nyx_nova_toggle(lv_obj_t *parent, const char *title, lv_action_t action, bool enabled, lv_coord_t width, lv_coord_t height);
 lv_obj_t *nyx_nova_switch_row(lv_obj_t *parent, const char *title, const char *help, const char *icon, lv_action_t action, bool enabled, int x, int y, int width, int height);

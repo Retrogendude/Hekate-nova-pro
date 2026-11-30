@@ -1,0 +1,2039 @@
+{
+  "passed": true,
+  "cases": 168,
+  "languages": 8,
+  "sizes": [
+    20,
+    30,
+    36
+  ],
+  "layouts": 6,
+  "real_lvgl_and_touch": true,
+  "hardware_validated": false,
+  "results": [
+    {
+      "job": [
+        "home",
+        0,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.48,
+      "output": "PASS UI home language=0 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.55,
+      "output": "PASS UI home language=0 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.47,
+      "output": "PASS UI home language=1 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.26,
+      "output": "PASS UI home language=1 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS UI home language=2 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.33,
+      "output": "PASS UI home language=1 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI home language=3 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.2,
+      "output": "PASS UI home language=2 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS UI home language=2 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 1.1,
+      "output": "PASS: Nova reflection max=107548 total=6374856 pixels over 8480ms; pause=0\nPASS UI home language=0 size=30 tab=0 controls=19\nPERFORMANCE max=107548 total=6374856\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.2,
+      "output": "PASS UI home language=3 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI home language=3 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI home language=4 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.21,
+      "output": "PASS UI home language=4 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.27,
+      "output": "PASS UI home language=4 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.24,
+      "output": "PASS UI home language=5 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI home language=5 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.25,
+      "output": "PASS UI home language=5 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI home language=6 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.24,
+      "output": "PASS UI home language=6 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.25,
+      "output": "PASS UI home language=6 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.24,
+      "output": "PASS UI home language=7 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS UI home language=7 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.25,
+      "output": "PASS UI carousel language=0 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "home",
+        0,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.38,
+      "output": "PASS UI home language=7 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI carousel language=0 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.48,
+      "output": "PASS: Nova reflection max=54056 total=3843822 pixels over 8480ms; pause=0\nPASS UI carousel language=0 size=30 tab=0 controls=27\nPERFORMANCE max=54056 total=3843822\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.23,
+      "output": "PASS UI carousel language=1 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.28,
+      "output": "PASS UI carousel language=1 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.2,
+      "output": "PASS UI carousel language=1 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.2,
+      "output": "PASS UI carousel language=2 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI carousel language=2 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI carousel language=2 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI carousel language=3 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI carousel language=4 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.21,
+      "output": "PASS UI carousel language=3 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.21,
+      "output": "PASS UI carousel language=3 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.2,
+      "output": "PASS UI carousel language=4 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.17,
+      "output": "PASS UI carousel language=5 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.18,
+      "output": "PASS UI carousel language=5 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.28,
+      "output": "PASS UI carousel language=4 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.14,
+      "output": "PASS UI carousel language=5 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.21,
+      "output": "PASS UI carousel language=6 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS UI carousel language=6 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.19,
+      "output": "PASS UI carousel language=7 size=20 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.24,
+      "output": "PASS UI carousel language=6 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS UI carousel language=7 size=30 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "carousel",
+        1,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS UI carousel language=7 size=36 tab=0 controls=27\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.36,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.38,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.68,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS: Nova reflection max=76020 total=4975722 pixels over 8480ms; pause=0\nPASS UI home language=0 size=30 tab=0 controls=17\nPERFORMANCE max=76020 total=4975722\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.44,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.42,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.33,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.47,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.28,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.33,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 1.65,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 1.78,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.22,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.26,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 1.63,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 1.64,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        2,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 2 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=0 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=0 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=1 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.43,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=1 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.56,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS: Nova reflection max=45532 total=3413814 pixels over 8480ms; pause=0\nPASS UI home language=0 size=30 tab=0 controls=16\nPERFORMANCE max=45532 total=3413814\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=1 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=2 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=2 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=2 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.36,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=3 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=3 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.39,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=3 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.37,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=4 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.49,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=4 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=4 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.36,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=5 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.55,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=5 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=6 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.35,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=5 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.57,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=6 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.36,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=7 size=20 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=6 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=7 size=30 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        3,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.43,
+      "output": "PASS: layout 3 actual touch routes, full-card bounds, non-overlap and fixed page; 6 actions\nPASS UI home language=7 size=36 tab=0 controls=16\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.56,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.73,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS: Nova reflection max=46470 total=3291924 pixels over 8480ms; pause=0\nPASS UI home language=0 size=30 tab=0 controls=17\nPERFORMANCE max=46470 total=3291924\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.42,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.44,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.47,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.48,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.56,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.51,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.49,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.5,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.54,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.44,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.35,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=20 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.44,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=30 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        0,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS: Nova reflection max=25018 total=2278902 pixels over 8480ms; pause=0\nPASS UI home language=0 size=30 tab=0 controls=19\nPERFORMANCE max=25018 total=2278902\n"
+    },
+    {
+      "job": [
+        "home",
+        4,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.42,
+      "output": "PASS: layout 4 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=36 tab=0 controls=17\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        0,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.43,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        0,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.43,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=0 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        1,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.4,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        1,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        1,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.41,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=1 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        2,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        3,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.44,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        2,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.48,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        3,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        2,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.52,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=2 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        4,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        3,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=3 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        4,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        4,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.5,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=4 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        5,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.25,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        5,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.42,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        5,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.45,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=5 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        6,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        6,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        6,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=6 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        7,
+        20,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.35,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=20 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        7,
+        30,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.43,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=30 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "home",
+        5,
+        7,
+        36,
+        0
+      ],
+      "passed": true,
+      "elapsed_s": 0.46,
+      "output": "PASS: layout 5 actual touch routes, full-card bounds, non-overlap and fixed page; 5 actions\nPASS UI home language=7 size=36 tab=0 controls=19\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        0,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.39,
+      "output": "PASS UI appearance language=0 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        0,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.35,
+      "output": "PASS UI appearance language=0 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        1,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.19,
+      "output": "PASS UI appearance language=1 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        0,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS UI appearance language=0 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        1,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.26,
+      "output": "PASS UI appearance language=1 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        1,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.28,
+      "output": "PASS UI appearance language=1 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        2,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.27,
+      "output": "PASS UI appearance language=2 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        2,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.37,
+      "output": "PASS UI appearance language=2 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        2,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.32,
+      "output": "PASS UI appearance language=2 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        3,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS UI appearance language=3 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        3,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.28,
+      "output": "PASS UI appearance language=3 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        3,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.45,
+      "output": "PASS UI appearance language=3 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        4,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.26,
+      "output": "PASS UI appearance language=4 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        4,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.37,
+      "output": "PASS UI appearance language=4 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        4,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.3,
+      "output": "PASS UI appearance language=4 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        5,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.35,
+      "output": "PASS UI appearance language=5 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        6,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.26,
+      "output": "PASS UI appearance language=6 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        5,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.31,
+      "output": "PASS UI appearance language=5 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        5,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.45,
+      "output": "PASS UI appearance language=5 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        6,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.33,
+      "output": "PASS UI appearance language=6 size=30 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        7,
+        20,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS UI appearance language=7 size=20 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        6,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.37,
+      "output": "PASS UI appearance language=6 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        7,
+        36,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.29,
+      "output": "PASS UI appearance language=7 size=36 tab=2 controls=12\n"
+    },
+    {
+      "job": [
+        "appearance",
+        0,
+        7,
+        30,
+        2
+      ],
+      "passed": true,
+      "elapsed_s": 0.34,
+      "output": "PASS UI appearance language=7 size=30 tab=2 controls=12\n"
+    }
+  ],
+  "source_sha256": {
+    "nyx/nyx_gui/frontend/gui_nova.c": "95ea0ce397316b286279c387add7f9ad41a562d60ba89a5a0cef6be9c3a7a942",
+    "nyx/nyx_gui/frontend/gui.c": "33c4c98a28fb56bba5a776a36fc1cd0274efd353f6fe76a411263c462a004be4",
+    "nyx/nyx_gui/frontend/gui_appearance.c": "9b9800af705a0b9cdce7e5ed734a36fd5e9084354e13404ca8dedd2f26ede172",
+    "nyx/nyx_gui/config.c": "529ac206516ff70c254c1a9d0eb00412ad946247de8f387077927eafc962bd51",
+    "nyx/nyx_gui/nyx.c": "267533a0a09929626bce6ada80235086061c46b901f9ac567734355d6e25fd77",
+    "nyx/nyx_gui/localization_catalog.inc": "e3bbbd2f9c530ece64efe47c458743d202b10683b93928748d7de68424dee8f6"
+  }
+}

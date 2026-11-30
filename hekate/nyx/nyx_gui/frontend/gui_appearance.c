@@ -59,7 +59,7 @@ static lv_res_t appearance_set_selection(u32 id, u32 selected)
         strcpy(appearance_pending.font_file, file); break;
     }
     case AP_SIZE: appearance_pending.font_size = selected <= 8 ? 20 + selected * 2 : 30; break;
-    case AP_LAYOUT: appearance_pending.home_layout = selected == HOME_LAYOUT_CAROUSEL ? selected : HOME_LAYOUT_TILES; break;
+    case AP_LAYOUT: appearance_pending.home_layout = HOME_LAYOUT_NORMALIZE(selected); break;
     }
     if (appearance_open && appearance_font_name) appearance_refresh_font();
     return LV_RES_OK;
@@ -217,8 +217,8 @@ lv_res_t nyx_create_appearance_window(lv_obj_t *button)
     appearance_size_choice = appearance_choices(size_card, "20\n22\n24\n26\n28\n30\n32\n34\n36", (size - 20) / 2, 3, 24, 82, 546, 82, AP_SIZE, true);
     lv_obj_t *layout_card=nyx_nova_panel(layout,34,14,1212,height);
     appearance_text(layout_card, "Home layout", 24, 20, 1164, false);
-    appearance_choices(layout_card, "Tiles\nCarousel", n_cfg.home_layout == HOME_LAYOUT_CAROUSEL ? 1 : 0,
-        2, 24, 104, 1164, 152, AP_LAYOUT, false);
+    appearance_choices(layout_card, HOME_LAYOUT_OPTIONS, HOME_LAYOUT_NORMALIZE(n_cfg.home_layout),
+        3, 24, 82, 1164, 108, AP_LAYOUT, false);
     note=appearance_text(layout_card, "Save & reload applies all choices. Closing cancels the pending changes.", 24, height-62, 1164, true);nyx_nova_fit_text(note,52);
     nyx_options_appearance_active(true, false);
     return LV_RES_OK;
