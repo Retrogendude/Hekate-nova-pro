@@ -5,6 +5,7 @@
 #include <wchar.h>
 #include <stdlib.h>
 #include <wctype.h>
+#include <shlobj.h>
 #define WM_PROGRESS (WM_APP+1)
 #define WM_DONE (WM_APP+2)
 static HWND win,drives,refresh,standard,eight,install,cancel,details,status,progress;
@@ -42,6 +43,20 @@ static void Update(int pos,int maximum,const wchar_t*text,BOOL commit,void*user)
     if(commit)PostMessageW(win,WM_PROGRESS,(WPARAM)-1,0);
 }
 static DWORD WINAPI Worker(void*arg){(void)arg;result=InstallPackage(&job);PostMessageW(win,WM_DONE,0,0);return 0;}
+static void Documents(void){
+    wchar_t appdata[MAX_PATH],path[MAX_PATH];
+    HRSRC resource=FindResourceW(NULL,MAKEINTRESOURCEW(201),RT_RCDATA);
+    if(!resource||FAILED(SHGetFolderPathW(NULL,CSIDL_LOCAL_APPDATA,NULL,SHGFP_TYPE_CURRENT,appdata))||
+       !SafePath(appdata,L"HekateNova/Documentation/Notice-et-licences.txt",TRUE,path)){
+        MessageBoxW(win,L"La notice peut être téléchargée depuis la release GitHub de Nova.",L"Notice et licences",MB_OK);return;
+    }
+    DWORD length=SizeofResource(NULL,resource),written=0;const void*bytes=LockResource(LoadResource(NULL,resource));
+    HANDLE out=CreateFileW(path,GENERIC_WRITE,FILE_SHARE_READ,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+    BOOL ok=out!=INVALID_HANDLE_VALUE&&bytes&&WriteFile(out,bytes,length,&written,NULL)&&written==length;
+    if(out!=INVALID_HANDLE_VALUE){if(ok)ok=FlushFileBuffers(out);CloseHandle(out);}
+    if(ok)ShellExecuteW(win,L"open",path,NULL,NULL,SW_SHOWNORMAL);
+    else MessageBoxW(win,L"Impossible d'extraire la notice sur le PC. Elle reste disponible sur GitHub.",L"Notice et licences",MB_OK);
+}
 static void Start(void){
     int i=(int)SendMessageW(drives,CB_GETCURSEL,0,0);if(running||i<0||i>=driveCount)return;
     memset(&job,0,sizeof job);wcscpy(job.root,roots[i]);job.variant=SendMessageW(eight,BM_GETCHECK,0,0)==BST_CHECKED;
@@ -70,7 +85,7 @@ static LRESULT CALLBACK WindowProc(HWND h,UINT msg,WPARAM w,LPARAM l){
         small=CreateFontW(-16,0,0,0,FW_NORMAL,0,0,0,DEFAULT_CHARSET,0,0,CLEARTYPE_QUALITY,0,L"Segoe UI");
         title=CreateFontW(-29,0,0,0,FW_SEMIBOLD,0,0,0,DEFAULT_CHARSET,0,0,CLEARTYPE_QUALITY,0,L"Segoe UI");
         HWND label=Control(L"STATIC",L"HEKATE NOVA PRO",0,100,26,700,42,0);SendMessageW(label,WM_SETFONT,(WPARAM)title,TRUE);
-        Control(L"STATIC",L"Installation sur carte SD  ·  v34.1  ·  installateur 1.8",0,102,72,710,28,0);
+        Control(L"STATIC",L"Installation sur carte SD  ·  v34.1  ·  installateur 1.9",0,102,72,710,28,0);
         Control(L"STATIC",L"1   Choisissez votre carte SD",0,28,130,790,28,0);
         drives=Control(L"COMBOBOX",L"",CBS_DROPDOWNLIST|CBS_OWNERDRAWFIXED|CBS_HASSTRINGS|WS_VSCROLL|WS_TABSTOP,28,170,628,220,10);SendMessageW(drives,CB_SETITEMHEIGHT,(WPARAM)-1,32);SendMessageW(drives,CB_SETITEMHEIGHT,0,32);
         refresh=Control(L"BUTTON",L"Actualiser",BS_OWNERDRAW|WS_TABSTOP,674,170,158,36,11);
@@ -79,18 +94,19 @@ static LRESULT CALLBACK WindowProc(HWND h,UINT msg,WPARAM w,LPARAM l){
         standard=Control(L"BUTTON",L"Standard — console avec 4 Go de RAM",BS_AUTORADIOBUTTON|WS_GROUP|WS_TABSTOP,28,322,800,32,12);SendMessageW(standard,BM_SETCHECK,BST_CHECKED,0);
         eight=Control(L"BUTTON",L"8 Go expérimental — console physiquement modifiée",BS_AUTORADIOBUTTON|WS_TABSTOP,28,360,800,32,13);
         label=Control(L"STATIC",L"Le pack standard convient aux consoles V1, V2, Lite et OLED non modifiées en RAM.",0,54,400,778,24,0);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
-        label=Control(L"STATIC",L"Réglages et personnalisations conservés. payload.bin est mis à jour.\r\nLes anciens payloads Nova sont retirés et sauvegardés dans nova-backups.",0,28,450,804,54,0);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
+        label=Control(L"STATIC",L"Installation essentielle : 34 fichiers. Réglages et personnalisations conservés.\r\nAnciens fichiers et journaux Nova archivés sur le PC, sans encombrer la SD.",0,28,450,804,54,0);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
         progress=Control(PROGRESS_CLASSW,L"",PBS_SMOOTH,28,520,804,18,0);SendMessageW(progress,PBM_SETBARCOLOR,0,cyan);SendMessageW(progress,PBM_SETBKCOLOR,0,RGB(38,49,63));
         status=Control(L"STATIC",L"Cet installateur copie Nova. Il ne partitionne pas et ne formate pas la carte.",0,28,550,804,56,0);SendMessageW(status,WM_SETFONT,(WPARAM)small,TRUE);
         cancel=Control(L"BUTTON",L"Fermer",BS_OWNERDRAW|WS_TABSTOP,28,620,180,48,15);
         install=Control(L"BUTTON",L"Installer Nova",BS_OWNERDRAW|WS_TABSTOP,466,620,366,48,14);
-        label=Control(L"STATIC",L"Pack intégré  ·  Aucun téléchargement nécessaire",0,28,680,804,20,0);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
+        label=Control(L"BUTTON",L"Notice et licences (PC)",BS_OWNERDRAW|WS_TABSTOP,28,676,250,28,16);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
+        label=Control(L"STATIC",L"Pack essentiel intégré  ·  Sans téléchargement",0,300,680,530,20,0);SendMessageW(label,WM_SETFONT,(WPARAM)small,TRUE);
         RefreshDrives();return 0;
     }
     case WM_COMMAND:
         if(LOWORD(w)==10&&HIWORD(w)==CBN_SELCHANGE)ShowDestination();
         else if(LOWORD(w)==11&&!running)RefreshDrives();
-        else if(LOWORD(w)==14)Start();else if(LOWORD(w)==15)Close();
+        else if(LOWORD(w)==14)Start();else if(LOWORD(w)==15)Close();else if(LOWORD(w)==16)Documents();
         return 0;
     case WM_DEVICECHANGE:if(!running)RefreshDrives();return TRUE;
     case WM_PROGRESS:
@@ -99,7 +115,7 @@ static LRESULT CALLBACK WindowProc(HWND h,UINT msg,WPARAM w,LPARAM l){
     case WM_DONE:{
         running=FALSE;committing=FALSE;if(thread){CloseHandle(thread);thread=NULL;}if(job.cancel){CloseHandle(job.cancel);job.cancel=NULL;}
         EnableWindow(drives,TRUE);EnableWindow(refresh,TRUE);EnableWindow(standard,TRUE);EnableWindow(eight,TRUE);EnableWindow(cancel,TRUE);SetWindowTextW(cancel,L"Fermer");ShowDestination();
-        if(result){wchar_t text[1400];swprintf(text,1400,L"Nova est installée sur %ls\r\n%d fichier(s) copié(s), %d élément(s) personnalisé(s) conservé(s).\r\n%d ancien(s) payload(s) Nova retiré(s).\r\nSauvegarde :\r\n%ls\r\n\r\npayload.bin contient la version actuelle. Les anciens payloads sont conservés dans obsolete-payloads, avec le rapport installation.txt. Éjectez la carte avec Windows avant de la retirer.",job.root,job.copied,job.preserved,job.retired,job.backup);SetWindowTextW(status,L"Installation terminée. Vous pouvez éjecter la carte SD avec Windows.");MessageBoxW(win,text,L"Installation terminée",MB_OK|MB_ICONINFORMATION);}
+        if(result){wchar_t text[1400];swprintf(text,1400,L"Nova est installée sur %ls\r\n%d fichier(s) copié(s), %d personnalisation(s) conservée(s).\r\n%d ancien(s) fichier(s) Nova retiré(s) de la SD.\r\nArchive sur le PC :\r\n%ls\r\n\r\nLa SD contient uniquement les fichiers utiles et vos données conservées. payload.bin est à jour. Notice, licences et compléments restent sur le PC ou sur GitHub. Éjectez la carte avec Windows avant de la retirer.",job.root,job.copied,job.preserved,job.retired,job.backup);SetWindowTextW(status,L"Installation essentielle terminée. Vous pouvez éjecter la carte SD.");MessageBoxW(win,text,L"Installation terminée",MB_OK|MB_ICONINFORMATION);}
         else{SetWindowTextW(status,L"Installation arrêtée. Consultez le détail affiché.");MessageBoxW(win,job.error[0]?job.error:L"Impossible de démarrer la copie.",L"Installation arrêtée",MB_OK|MB_ICONWARNING);}return 0;
     }
     case WM_CTLCOLORSTATIC:case WM_CTLCOLORBTN:case WM_CTLCOLORLISTBOX:case WM_CTLCOLOREDIT:
@@ -125,7 +141,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
     (void)previous;(void)command;INITCOMMONCONTROLSEX cc={sizeof cc,ICC_PROGRESS_CLASS|ICC_STANDARD_CLASSES};InitCommonControlsEx(&cc);
     WNDCLASSW cls={0};cls.hInstance=instance;cls.lpfnWndProc=WindowProc;cls.lpszClassName=L"HekateNovaInstaller";cls.hCursor=LoadCursorW(NULL,IDC_ARROW);cls.hIcon=LoadIconW(instance,MAKEINTRESOURCEW(1));cls.hbrBackground=CreateSolidBrush(bg);RegisterClassW(&cls);
     RECT r={0,0,860,712};DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;AdjustWindowRect(&r,style,FALSE);
-    win=CreateWindowExW(0,cls.lpszClassName,L"Hekate Nova Pro — installation v34.1 · installateur 1.8",style,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,NULL,NULL,instance,NULL);if(!win)return 1;
+    win=CreateWindowExW(0,cls.lpszClassName,L"Hekate Nova Pro — installation v34.1 · installateur 1.9",style,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,NULL,NULL,instance,NULL);if(!win)return 1;
 #ifdef INSTALLER_PREVIEW
     /* Off-screen rendering; does not open or install to any SD. */
     (void)show;

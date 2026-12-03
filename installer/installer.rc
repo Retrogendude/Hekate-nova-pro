@@ -1,11 +1,12 @@
 #include <windows.h>
 1 ICON "nova.ico"
 1 RT_MANIFEST "app.manifest"
-101 RCDATA "C:/Users/Retrogen/Documents/Codex/2026-11-04/je-s/work/nova-installer-1.8/build/payload4.cab"
-102 RCDATA "C:/Users/Retrogen/Documents/Codex/2026-11-04/je-s/work/nova-installer-1.8/build/payload8.cab"
+201 RCDATA "licences-notice.txt"
+101 RCDATA "C:/Users/Retrogen/Documents/Codex/2026-11-04/je-s/work/nova-installer-1.9/build/payload4.cab"
+102 RCDATA "C:/Users/Retrogen/Documents/Codex/2026-11-04/je-s/work/nova-installer-1.9/build/payload8.cab"
 1 VERSIONINFO
-FILEVERSION 34,1,0,8
-PRODUCTVERSION 34,1,0,8
+FILEVERSION 34,1,0,9
+PRODUCTVERSION 34,1,0,9
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -15,7 +16,7 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "Retrogen\0"
    VALUE "FileDescription", "Hekate Nova Pro - installation sur carte SD\0"
-   VALUE "FileVersion", "34.1 - Installer 1.8\0"
+   VALUE "FileVersion", "34.1 - Installer 1.9\0"
    VALUE "ProductName", "Hekate Nova Pro\0"
    VALUE "ProductVersion", "34.1\0"
   END

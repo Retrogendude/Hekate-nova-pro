@@ -1,16 +1,26 @@
-HEKATE NOVA PRO v34.1 — INSTALLATEUR WINDOWS 1.8
+HEKATE NOVA PRO v34.1 — INSTALLATEUR ESSENTIEL 1.9
 3 décembre 2026
 
-Cette révision améliore l'installation ; le programme Nova reste en v34.1.
+L'installation copie uniquement 34 fichiers utiles à la console : payload.bin, bootloader/update.bin, modules de démarrage et diagnostic, ressources graphiques nécessaires, police Lecture, police chinoise requise, fond Carbon-Cyan et icônes par défaut.
 
-- payload.bin à la racine est remplacé par le payload actuel, correspondant au choix Standard ou 8GB. Il est également fourni lors d'une nouvelle installation.
-- Les anciens payloads Hekate Nova reconnus par leur nom de version sont retirés de la racine et de bootloader/payloads. La version installée et sa variante choisie restent en place.
-- Les anciennes copies sont déplacées dans nova-backups/<installation>/obsolete-payloads en conservant leur chemin d'origine. Le précédent payload.bin est sauvegardé dans la même sauvegarde, à son emplacement relatif habituel.
-- Le rapport installation.txt indique les fichiers retirés (RETIRE), copiés, identiques et personnalisations conservées. En cas d'échec avant la validation finale, les fichiers remplacés et retirés sont restaurés.
-- Le nettoyage est limité à ces deux emplacements. Il ne parcourt pas les autres dossiers et ne retire pas les outils .bin d'autres projets, tels que fusee.bin. Les fichiers Hekate officiels ne sont pas assimilés à Nova.
+Aucun dossier de documentation, outil de conversion, source, rapport de vérification, manifeste, BUILD-INFO, licence ou fichier LIRE-MOI n'est copié sur la SD. Les contrôles d'intégrité restent intégrés à l'exécutable. Les licences et attributions restent jointes à la distribution et accessibles par le bouton « Notice et licences (PC) » de l'installateur, sans ajout sur la carte.
 
-Utilisation : lancer l'exécutable, choisir la lettre de la carte SD, garder Standard pour une console normale puis installer. Le choix 8GB expérimental est réservé à une console physiquement modifiée en RAM. Attendre la confirmation, puis éjecter la carte avec Windows. Aucun formatage requis ; aucune injection de payload effectuée par l'installateur.
+Le nettoyage retire les anciennes versions Nova et les anciens fichiers superflus reconnus par leur nom et leur empreinte. Les journaux TV, Bluetooth et diagnostics Nova sont retirés ; les anciennes sauvegardes nova-backups sont également déplacées hors de la SD. Les dossiers devenus vides sont retirés. Les fichiers inconnus ou modifiés, réglages, appairages, emuMMC, jeux, outils tiers et bibliothèques personnelles de fonds/polices/icônes sont conservés.
 
-Réglages, appairages, emuMMC, jeux, fonds, icônes et polices personnels sont conservés. Les anciens fichiers restent récupérables dans nova-backups. La liste active des payloads n'affiche plus les anciennes versions Nova retirées.
+Les fichiers retirés ou remplacés sont copiés et vérifiés avant retrait, dans une archive sur le PC :
+%LOCALAPPDATA%/HekateNova/Backups/<installation>/
+Le contenu nettoyé de la SD est dans retired-sd. L'archive conserve aussi le rapport installation.txt sur le PC. En cas d'échec traité par l'installateur, les anciens fichiers sont restaurés depuis cette archive.
 
-Vérifications PC : 447 assertions natives avec extraction réelle des deux packs intégrés, comparaison des empreintes, remplacement de payload.bin Standard/8GB, nettoyage ciblé, sauvegardes, réinstallation, restauration après échec, fichiers verrouillés/lecture seule ou modifiés pendant l'installation, annulation et conservation des autres outils. Aucun accès à une carte SD physique effectué ici. Le payload et Nyx sont strictement identiques aux binaires publiés en v34.1.
+Utilisation : lancer l'exécutable, choisir la lettre de la carte SD, sélectionner Standard pour une console normale, puis installer et attendre la validation. Le choix 8GB expérimental est réservé aux consoles physiquement modifiées en RAM. Aucun formatage ou injection de payload effectué. Les binaires Nova restent ceux de v34.1.
+
+COMPLÉMENTS FACULTATIFS
+Hekate-Nova-Pro-v34.1-Complements-PC.zip contient les outils pour fonds et polices, les documents et licences, les autres fonds/polices fournis et les données de construction historiques. Extraire sur le PC ; copier seulement les ressources choisies dans fonts, wallpapers ou icone si souhaité. La notice complète et les sources sont aussi disponibles sur GitHub.
+
+INSTALLATION MANUELLE ESSENTIELLE
+Les archives SD-Essentielle contiennent un dossier SD et des documents PC. Copier uniquement le contenu du dossier SD à la racine de la carte. La copie manuelle n'effectue pas le nettoyage automatique des anciennes installations.
+
+Les journaux Nova peuvent être recréés lors de son utilisation ou de diagnostics ; ils ne font pas partie des fichiers installés. Cette révision ne modifie pas le programme Nova.
+
+Vérifications : 250 assertions natives Windows, migration d'un ancien pack complet, installation neuve de 34 fichiers, archives sur PC et restauration vérifiée, conservation des fichiers personnels, licences intégrées et variantes Standard/8GB. Aucun accès à une carte SD physique pendant ces contrôles.
+
+GitHub : https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1

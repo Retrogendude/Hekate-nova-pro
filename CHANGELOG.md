@@ -1,5 +1,27 @@
 # Changelog Hekate Nova Pro
 
+## Installateur essentiel 1.9 — 3 décembre 2026
+
+**Installation allégée : 34 fichiers utiles sur la SD, au lieu de 160.** L’exécutable passe d’environ 29,6 Mo à 9,5 Mo. Les binaires Nova restent ceux de v34.1.
+
+- Modules de démarrage et diagnostic, ressources nécessaires, police Lecture et police chinoise requise, fond Carbon-Cyan et icônes par défaut.
+- Aucun outil, source, dossier de documentation, rapport de vérification, manifeste, BUILD-INFO, licence ou LIRE-MOI installé sur la SD. Les vérifications restent intégrées à l’exécutable ; les notices de licence restent accessibles par le bouton **Notice et licences (PC)**.
+- Nettoyage des anciens fichiers Nova reconnus, des journaux TV / Bluetooth / diagnostics et des anciens `nova-backups`. Copie vérifiée et archivage **sur le PC**, sous `%LOCALAPPDATA%/HekateNova/Backups`, avec restauration en cas d’échec traité par l’installateur. Les dossiers devenus vides sont retirés.
+- Réglages, appairages, emuMMC, jeux, outils tiers, fichiers inconnus ou modifiés et bibliothèques personnelles de fonds/polices/icônes conservés.
+- **250 assertions Windows natives réussies** : installation neuve de 34 fichiers, migration d’un ancien pack complet, sauvegarde PC et restauration, variantes Standard/8GB, licences intégrées et conservation des données. Aucun accès à une SD physique dans ces contrôles.
+
+### Téléchargements conseillés
+
+- **Installateur** : `Hekate-Nova-Pro-v34.1-Installation-v1.9.exe`, également fourni dans un ZIP.
+- **Compléments facultatifs à extraire sur PC** : `Hekate-Nova-Pro-v34.1-Complements-PC.zip` — outils de fonds/polices, documentation, licences, autres ressources et informations historiques.
+- **Copie manuelle essentielle** : `Hekate-Nova-Pro-v34.1-SD-Essentielle-v1.9.zip` ou son pack 8GB séparé. Copier uniquement le contenu du dossier **SD** sur la carte ; les documents PC restent à part. La copie manuelle n’effectue pas le nettoyage automatique.
+- Sources de l’installateur, notice, changelogs en huit langues et empreintes `INSTALLATEUR-NOVA-v1.9-SHA256.txt` joints.
+
+Les journaux Nova peuvent être recréés pendant son utilisation ; ils ne sont pas inclus dans l’installation essentielle. Les anciennes révisions restent disponibles à titre d’historique.
+
+[Correctif en huit langues](docs/changelogs) · [Sources installateur 1.9](https://github.com/Retrogendude/Hekate-nova-pro/tree/installer-v1.9/installer)
+
+
 ## Correctif installateur 1.8 — 3 décembre 2026
 
 **Utiliser l’installateur Windows 1.8 pour la v34.1.** Nova et ses binaires restent en v34.1.

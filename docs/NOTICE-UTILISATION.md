@@ -25,27 +25,34 @@ L’assistant reste en haut pour les autres dispositions. Fonds, polices, couleu
 
 ## Installation et premier démarrage
 
-**Installateur Windows 1.8** : télécharger `Hekate-Nova-Pro-v34.1-Installation-v1.8.exe`, sélectionner la lettre de la SD puis installer. Les fichiers remplacés sont sauvegardés et les préférences conservées. Utiliser ensuite le payload v34.1 fourni. L’installateur ne partitionne pas et n’injecte pas de payload.
+**Installateur Windows 1.9** : télécharger `Hekate-Nova-Pro-v34.1-Installation-v1.9.exe`, sélectionner la lettre de la SD puis installer. Les fichiers remplacés sont sauvegardés et les préférences conservées. Utiliser ensuite le payload v34.1 fourni. L’installateur ne partitionne pas et n’injecte pas de payload.
 
-## Correctif installateur 1.8 — 3 décembre 2026
+## Installateur essentiel 1.9 — 3 décembre 2026
 
-**Utiliser l’installateur Windows 1.8 pour la v34.1.** Nova et ses binaires restent en v34.1.
+**Installation allégée : 34 fichiers utiles sur la SD, au lieu de 160.** L’exécutable passe d’environ 29,6 Mo à 9,5 Mo. Les binaires Nova restent ceux de v34.1.
 
-- `payload.bin` à la racine est remplacé par le payload actuel, correspondant au choix Standard / 8GB.
-- Les anciennes versions Nova reconnues par leur nom sont retirées de la racine et de `bootloader/payloads`. La version courante est conservée.
-- Les copies retirées sont sauvegardées dans `nova-backups/<installation>/obsolete-payloads`, avec leur chemin d’origine. Le rapport `installation.txt` liste les retraits.
-- Les autres outils `.bin`, les réglages et les personnalisations sont conservés. Une installation échouée restaure les anciens fichiers ; pas de parcours récursif des autres dossiers SD.
-- **447 assertions Windows natives réussies** : packs intégrés, payload.bin Standard/8GB, sauvegarde et nettoyage ciblé, réinstallation, annulation, fichiers verrouillés / lecture seule, modification concurrente et restauration après échec. Aucun accès à une SD physique effectué dans ces contrôles.
+- Modules de démarrage et diagnostic, ressources nécessaires, police Lecture et police chinoise requise, fond Carbon-Cyan et icônes par défaut.
+- Aucun outil, source, dossier de documentation, rapport de vérification, manifeste, BUILD-INFO, licence ou LIRE-MOI installé sur la SD. Les vérifications restent intégrées à l’exécutable ; les notices de licence restent accessibles par le bouton **Notice et licences (PC)**.
+- Nettoyage des anciens fichiers Nova reconnus, des journaux TV / Bluetooth / diagnostics et des anciens `nova-backups`. Copie vérifiée et archivage **sur le PC**, sous `%LOCALAPPDATA%/HekateNova/Backups`, avec restauration en cas d’échec traité par l’installateur. Les dossiers devenus vides sont retirés.
+- Réglages, appairages, emuMMC, jeux, outils tiers, fichiers inconnus ou modifiés et bibliothèques personnelles de fonds/polices/icônes conservés.
+- **250 assertions Windows natives réussies** : installation neuve de 34 fichiers, migration d’un ancien pack complet, sauvegarde PC et restauration, variantes Standard/8GB, licences intégrées et conservation des données. Aucun accès à une SD physique dans ces contrôles.
 
-Les révisions précédentes restent disponibles à titre d’historique. La nouvelle révision possède ses propres sources, changelogs en huit langues, notice et empreintes `INSTALLATEUR-NOVA-v1.8-SHA256.txt`.
+### Téléchargements conseillés
+
+- **Installateur** : `Hekate-Nova-Pro-v34.1-Installation-v1.9.exe`, également fourni dans un ZIP.
+- **Compléments facultatifs à extraire sur PC** : `Hekate-Nova-Pro-v34.1-Complements-PC.zip` — outils de fonds/polices, documentation, licences, autres ressources et informations historiques.
+- **Copie manuelle essentielle** : `Hekate-Nova-Pro-v34.1-SD-Essentielle-v1.9.zip` ou son pack 8GB séparé. Copier uniquement le contenu du dossier **SD** sur la carte ; les documents PC restent à part. La copie manuelle n’effectue pas le nettoyage automatique.
+- Sources de l’installateur, notice, changelogs en huit langues et empreintes `INSTALLATEUR-NOVA-v1.9-SHA256.txt` joints.
+
+Les journaux Nova peuvent être recréés pendant son utilisation ; ils ne sont pas inclus dans l’installation essentielle. Les anciennes révisions restent disponibles à titre d’historique.
 
 **Installation manuelle** :
 
-1. Dans les fichiers de la [release v34.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1), télécharger **hekate-nova-pro-v34.1.zip** et le décompresser sur l’ordinateur.
+1. Dans les fichiers de la [release v34.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1), télécharger **Hekate-Nova-Pro-v34.1-SD-Essentielle-v1.9.zip** et le décompresser sur l’ordinateur.
 2. Console éteinte, conserver une copie du dossier bootloader et des réglages de la carte SD.
-3. Copier les dossiers fournis **bootloader**, **fonts**, **wallpapers** et **icone** à la racine de la SD. Fusionner les dossiers existants et remplacer les fichiers livrés par la mise à jour.
+3. Copier uniquement le contenu du dossier **SD** de l’archive essentielle à la racine de la carte. Garder **Documents-PC** sur le PC. Fusionner les dossiers existants et remplacer les fichiers livrés par la mise à jour.
 4. Conserver les configurations de démarrage, les fonds et polices personnels, ainsi que les fichiers privés d’appairage. Aucun formatage n’est nécessaire pour installer cette mise à jour.
-5. Utiliser **hekate_nova_pro_6.5.5_v34_1.bin** avec la méthode habituelle si elle nécessite un payload externe. Le fichier **bootloader/update.bin** correspondant est également fourni.
+5. Utiliser **payload.bin** avec la méthode habituelle si elle nécessite un payload externe. Le fichier **bootloader/update.bin** correspondant est également fourni.
 6. Remettre la SD dans la console et démarrer Nova. Le payload et le fichier bootloader/sys/nyx.bin doivent appartenir à un ensemble cohérent.
 
 Au premier lancement, le réglage de date et d’heure d’origine est accompagné du choix de langue. Le fond Carbon, les couleurs Nova et les fenêtres à 75 % de transparence sont les valeurs par défaut d’une nouvelle installation. Les préférences déjà enregistrées restent prioritaires lors d’une mise à jour.
@@ -59,8 +66,8 @@ Racine de la carte SD/
 │   └── update.bin
 ├── fonts/
 │   ├── Lecture.nyxf
-│   ├── Lecture-renforcee.nyxf
-│   ├── Lecture-fixe.nyxf
+│   ├── Lecture-renforcee.nyxf # complément facultatif
+│   ├── Lecture-fixe.nyxf      # complément facultatif
 │   └── MaPolice.nyxf          # facultatif
 ├── wallpapers/
 │   ├── Nova-Carbon-Cyan.bmp
@@ -241,7 +248,7 @@ Dans Interface > Thèmes et couleurs > Couleurs, Halo remplace le choix Fond. Ch
 
 L’assistant sur l’accueil prépare le partitionnement et, depuis alpha2, enchaîne la copie/relecture emuMMC après réussite. Depuis alpha3, 16 Go minimum ou 32 Go recommandé pour Linux et Android sont des choix explicites ; il n’y a pas de réduction silencieuse. L’accord autorise la suite et ne certifie pas une sauvegarde. Le partitionnement efface les données non sauvegardées. Linux/Android restent des partitions réservées, leur installation n’est pas automatisée. L’alpha4 corrige le faux échec de configuration emuMMC.
 
-L’installateur Windows x64 propose la lettre de la SD et copie le pack, sans partitionner ni injecter de payload. Réglages, appairages et personnalisations existants sont conservés ; les fichiers remplacés sont sauvegardés dans nova-backups avec installation.txt. Utiliser Standard pour une console normale. Le payload du même pack est fourni à la racine et dans bootloader/payloads.
+L’installateur Windows x64 propose la lettre de la SD et copie le pack, sans partitionner ni injecter de payload. Réglages, appairages et personnalisations existants sont conservés ; les fichiers remplacés sont archivés sur le PC à partir de l’installateur 1.9. Utiliser Standard pour une console normale. Le payload du même pack est fourni à la racine et dans bootloader/payloads.
 
 ## v34 alpha5–alpha7 — TV pendant les opérations longues
 

@@ -27,7 +27,9 @@ La v34.1 ajoute quatre dispositions d’accueil, soit six choix au total. Elle i
 
 ## Installation
 
-**Correctif Windows : [installateur 1.8](https://github.com/Retrogendude/Hekate-nova-pro/releases/download/v34.1/Hekate-Nova-Pro-v34.1-Installation-v1.8.exe)**. Il met à jour `payload.bin` et retire les anciennes copies Nova avec sauvegarde. [Détails du correctif](docs/changelogs/CHANGELOG-INSTALLATEUR1.8-fr.md).
+**Correctif Windows : [installateur essentiel 1.9](https://github.com/Retrogendude/Hekate-nova-pro/releases/download/v34.1/Hekate-Nova-Pro-v34.1-Installation-v1.9.exe)**. Il installe 34 fichiers utiles et archive les anciens fichiers Nova sur le PC. Documentation, licences et outils restent hors de la SD. [Détails du correctif](docs/changelogs/CHANGELOG-INSTALLATEUR1.9-fr.md).
+
+[Compléments PC : outils de fonds/polices, documents et ressources facultatives](https://github.com/Retrogendude/Hekate-nova-pro/releases/download/v34.1/Hekate-Nova-Pro-v34.1-Complements-PC.zip). Les licences restent jointes à la distribution et accessibles depuis l’installateur.
 
 **[Ouvrir la notice complète](docs/NOTICE-UTILISATION.md)** : installation, premiers réglages, fonds d’écran, polices, icônes, diagnostics, dock et Joy-Con sans fil.
 
