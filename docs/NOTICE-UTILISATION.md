@@ -1,6 +1,6 @@
 # Hekate Nova Pro — notice d’utilisation
 
-Guide pour la **v34.1**, sur base Hekate 6.5.5 / Nyx 1.9.5. Mise à jour : 30 novembre 2026.
+Guide pour la **v34.1**, sur base Hekate 6.5.5 / Nyx 1.9.5. Mise à jour : 3 décembre 2026.
 
 [Paquet d’installation v34.1](https://github.com/Retrogendude/Hekate-nova-pro/releases/tag/v34.1) · [Historique](../CHANGELOG.md) · [Notes de la v34.1](releases/v34.1.md)
 
@@ -25,7 +25,19 @@ L’assistant reste en haut pour les autres dispositions. Fonds, polices, couleu
 
 ## Installation et premier démarrage
 
-**Installateur Windows 1.7** : télécharger `Hekate-Nova-Pro-v34.1-Installation-v1.7.exe`, sélectionner la lettre de la SD puis installer. Les fichiers remplacés sont sauvegardés et les préférences conservées. Utiliser ensuite le payload v34.1 fourni. L’installateur ne partitionne pas et n’injecte pas de payload.
+**Installateur Windows 1.8** : télécharger `Hekate-Nova-Pro-v34.1-Installation-v1.8.exe`, sélectionner la lettre de la SD puis installer. Les fichiers remplacés sont sauvegardés et les préférences conservées. Utiliser ensuite le payload v34.1 fourni. L’installateur ne partitionne pas et n’injecte pas de payload.
+
+## Correctif installateur 1.8 — 3 décembre 2026
+
+**Utiliser l’installateur Windows 1.8 pour la v34.1.** Nova et ses binaires restent en v34.1.
+
+- `payload.bin` à la racine est remplacé par le payload actuel, correspondant au choix Standard / 8GB.
+- Les anciennes versions Nova reconnues par leur nom sont retirées de la racine et de `bootloader/payloads`. La version courante est conservée.
+- Les copies retirées sont sauvegardées dans `nova-backups/<installation>/obsolete-payloads`, avec leur chemin d’origine. Le rapport `installation.txt` liste les retraits.
+- Les autres outils `.bin`, les réglages et les personnalisations sont conservés. Une installation échouée restaure les anciens fichiers ; pas de parcours récursif des autres dossiers SD.
+- **447 assertions Windows natives réussies** : packs intégrés, payload.bin Standard/8GB, sauvegarde et nettoyage ciblé, réinstallation, annulation, fichiers verrouillés / lecture seule, modification concurrente et restauration après échec. Aucun accès à une SD physique effectué dans ces contrôles.
+
+Les révisions précédentes restent disponibles à titre d’historique. La nouvelle révision possède ses propres sources, changelogs en huit langues, notice et empreintes `INSTALLATEUR-NOVA-v1.8-SHA256.txt`.
 
 **Installation manuelle** :
 

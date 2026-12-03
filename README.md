@@ -27,6 +27,8 @@ La v34.1 ajoute quatre dispositions d’accueil, soit six choix au total. Elle i
 
 ## Installation
 
+**Correctif Windows : [installateur 1.8](https://github.com/Retrogendude/Hekate-nova-pro/releases/download/v34.1/Hekate-Nova-Pro-v34.1-Installation-v1.8.exe)**. Il met à jour `payload.bin` et retire les anciennes copies Nova avec sauvegarde. [Détails du correctif](docs/changelogs/CHANGELOG-INSTALLATEUR1.8-fr.md).
+
 **[Ouvrir la notice complète](docs/NOTICE-UTILISATION.md)** : installation, premiers réglages, fonds d’écran, polices, icônes, diagnostics, dock et Joy-Con sans fil.
 
 Télécharger le paquet compilé de la version choisie dans Releases. Console arrêtée, conserver une copie de bootloader puis fusionner les dossiers fournis avec la racine de la SD en remplaçant uniquement les fichiers livrés. Garder les configurations et appairages personnels. Utiliser le payload correspondant à la version, ou le bootloader/update.bin fourni selon la méthode de démarrage.

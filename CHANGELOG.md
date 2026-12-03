@@ -1,5 +1,20 @@
 # Changelog Hekate Nova Pro
 
+## Correctif installateur 1.8 — 3 décembre 2026
+
+**Utiliser l’installateur Windows 1.8 pour la v34.1.** Nova et ses binaires restent en v34.1.
+
+- `payload.bin` à la racine est remplacé par le payload actuel, correspondant au choix Standard / 8GB.
+- Les anciennes versions Nova reconnues par leur nom sont retirées de la racine et de `bootloader/payloads`. La version courante est conservée.
+- Les copies retirées sont sauvegardées dans `nova-backups/<installation>/obsolete-payloads`, avec leur chemin d’origine. Le rapport `installation.txt` liste les retraits.
+- Les autres outils `.bin`, les réglages et les personnalisations sont conservés. Une installation échouée restaure les anciens fichiers ; pas de parcours récursif des autres dossiers SD.
+- **447 assertions Windows natives réussies** : packs intégrés, payload.bin Standard/8GB, sauvegarde et nettoyage ciblé, réinstallation, annulation, fichiers verrouillés / lecture seule, modification concurrente et restauration après échec. Aucun accès à une SD physique effectué dans ces contrôles.
+
+Les révisions précédentes restent disponibles à titre d’historique. La nouvelle révision possède ses propres sources, changelogs en huit langues, notice et empreintes `INSTALLATEUR-NOVA-v1.8-SHA256.txt`.
+
+[Correctif en huit langues](docs/changelogs) · [Sources installateur 1.8](https://github.com/Retrogendude/Hekate-nova-pro/tree/installer-v1.8/installer)
+
+
 ## v34.1 — 30 novembre 2026
 
 Quatre nouvelles dispositions d’accueil et les correctifs TV des v34.0 / v34.0.1, sur base Hekate 6.5.5 / Nyx 1.9.5.

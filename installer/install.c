@@ -169,11 +169,85 @@ static BOOL MoveCommit(InstallContext*c,const wchar_t*from,const wchar_t*to){
 #endif
     return MoveFileExW(from,to,MOVEFILE_WRITE_THROUGH);
 }
-static BOOL WriteReport(InstallContext*c,const PackageFile*files,int count,const BYTE*changed){
+typedef struct {
+    wchar_t name[181]; DWORD sizeHigh,sizeLow; FILETIME written; BOOL moved;
+} RetiredPayload;
+typedef struct {RetiredPayload *items;int count,capacity;} CleanupPlan;
+static BOOL Separator(wchar_t c){return c==L'_'||c==L'-'||c==L' ';}
+/* Recognize the Nova payload family, never generic *.bin tools or official
+ * hekate_ctcaer payloads. Version spelling is accepted with spaces/_/- and
+ * case differences. Files such as hekate_novak.bin are not Nova releases. */
+static BOOL NovaPayloadName(const wchar_t*name){
+    size_t length=wcslen(name);if(length<10||_wcsicmp(name+length-4,L".bin"))return FALSE;
+    if(_wcsnicmp(name,L"hekate",6))return FALSE;
+    const wchar_t*p=name+6,*end=name+length-4;
+    while(p<end&&Separator(*p))p++;
+    if(end-p<4||_wcsnicmp(p,L"nova",4))return FALSE;
+    p+=4;
+    while(p<end&&Separator(*p))p++;
+    if(end-p>=3&&!_wcsnicmp(p,L"pro",3)){p+=3;while(p<end&&Separator(*p))p++;}
+    if(p==end)return TRUE;
+    if((*p==L'v'||*p==L'V')&&p+1<end)p++;
+    return p<end&&*p>=L'0'&&*p<=L'9';
+}
+static BOOL InPackage(const PackageFile*files,int count,const wchar_t*name){
+    for(int i=0;i<count;i++)if(!_wcsicmp(files[i].name,name))return TRUE;
+    return FALSE;
+}
+static BOOL CleanupScan(InstallContext*c,const PackageFile*files,int count,const wchar_t*folder,CleanupPlan*plan){
+    wchar_t dir[MAX_PATH],relative[MAX_PATH],mask[MAX_PATH];
+    if(!*folder)wcscpy(dir,c->root);
+    else {
+        swprintf(relative,MAX_PATH,L"%ls/.nova-scan",folder);
+        if(!SafePath(c->root,relative,FALSE,dir))return Error(c,L"Le dossier des payloads contient un lien ou un chemin invalide.",ERROR_ACCESS_DENIED);
+        *wcsrchr(dir,L'\\')=0;
+    }
+    DWORD attr=GetFileAttributesW(dir);
+    if(attr==INVALID_FILE_ATTRIBUTES){DWORD code=GetLastError();if(code==ERROR_FILE_NOT_FOUND||code==ERROR_PATH_NOT_FOUND)return TRUE;return Error(c,L"Impossible de lire le dossier des payloads.",code);}
+    if(!(attr&FILE_ATTRIBUTE_DIRECTORY)||(attr&FILE_ATTRIBUTE_REPARSE_POINT))return Error(c,L"Le dossier des payloads n'est pas un dossier normal.",ERROR_ACCESS_DENIED);
+    if(wcslen(dir)+3>=MAX_PATH)return Error(c,L"Chemin des payloads trop long.",ERROR_FILENAME_EXCED_RANGE);
+    swprintf(mask,MAX_PATH,L"%ls%ls*",dir,dir[wcslen(dir)-1]==L'\\'?L"":L"\\");
+    WIN32_FIND_DATAW data;HANDLE find=FindFirstFileW(mask,&data);
+    if(find==INVALID_HANDLE_VALUE){DWORD code=GetLastError();return code==ERROR_FILE_NOT_FOUND?TRUE:Error(c,L"Impossible de parcourir les payloads.",code);}
+    BOOL ok=TRUE;
+    do {
+        if(!NovaPayloadName(data.cFileName))continue;
+        if(data.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)continue;
+        if(wcslen(folder)+wcslen(data.cFileName)+2>=181){ok=Error(c,L"Nom d'ancien payload trop long pour une sauvegarde sûre.",ERROR_FILENAME_EXCED_RANGE);break;}
+        if(*folder)swprintf(relative,MAX_PATH,L"%ls/%ls",folder,data.cFileName);else wcscpy(relative,data.cFileName);
+        if(InPackage(files,count,relative))continue; // Keep this version and chosen RAM variant.
+        wchar_t candidate[MAX_PATH],backupName[MAX_PATH];
+        swprintf(backupName,MAX_PATH,L"obsolete-payloads/%ls",relative);
+        if(!ValidRelative(backupName)||!SafePath(c->root,relative,FALSE,candidate)||(data.dwFileAttributes&FILE_ATTRIBUTE_REPARSE_POINT)){
+            ok=Error(c,L"Un ancien payload contient un lien ou un chemin non sûr.",ERROR_ACCESS_DENIED);break;
+        }
+        if(plan->count>=1024){ok=Error(c,L"Trop d'anciens payloads. Installation arrêtée avant toute modification.",ERROR_BUFFER_OVERFLOW);break;}
+        if(plan->count==plan->capacity){
+            int capacity=plan->capacity?plan->capacity*2:16;
+            RetiredPayload*items=realloc(plan->items,capacity*sizeof(*items));
+            if(!items){ok=Error(c,L"Mémoire insuffisante pour préparer le nettoyage.",ERROR_OUTOFMEMORY);break;}
+            plan->items=items;plan->capacity=capacity;
+        }
+        RetiredPayload*entry=&plan->items[plan->count++];memset(entry,0,sizeof(*entry));wcscpy(entry->name,relative);
+        entry->sizeHigh=data.nFileSizeHigh;entry->sizeLow=data.nFileSizeLow;entry->written=data.ftLastWriteTime;
+    } while(FindNextFileW(find,&data));
+    DWORD code=GetLastError();FindClose(find);
+    if(ok&&code!=ERROR_NO_MORE_FILES)ok=Error(c,L"La lecture des anciens payloads a été interrompue.",code);
+    return ok;
+}
+static BOOL CollectCleanup(InstallContext*c,const PackageFile*files,int count,CleanupPlan*plan){
+    return CleanupScan(c,files,count,L"",plan)&&CleanupScan(c,files,count,L"bootloader/payloads",plan);
+}
+static BOOL SnapshotMatches(const wchar_t*path,const RetiredPayload*entry){
+    WIN32_FILE_ATTRIBUTE_DATA data;
+    return GetFileAttributesExW(path,GetFileExInfoStandard,&data)&&!(data.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))&&
+        data.nFileSizeHigh==entry->sizeHigh&&data.nFileSizeLow==entry->sizeLow&&CompareFileTime(&data.ftLastWriteTime,&entry->written)==0;
+}
+static BOOL WriteReport(InstallContext*c,const PackageFile*files,int count,const BYTE*changed,const CleanupPlan*cleanup){
     wchar_t path[MAX_PATH];if(!SafePath(c->backup,L"installation.txt",TRUE,path))return FALSE;
     HANDLE out=CreateFileW(path,GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
     if(out==INVALID_HANDLE_VALUE)return FALSE;
-    const char*header="Hekate Nova Pro v34.1 - Installer 1.7\r\nFinal verification successful. COPIE=copied, CONSERVE=existing asset kept, IDENTIQUE=already current.\r\n";
+    const char*header="Hekate Nova Pro v34.1 - Installer 1.8\r\nFinal verification successful. COPIE=copied, CONSERVE=existing asset kept, IDENTIQUE=already current.\r\n";
     DWORD n=0;BOOL ok=WriteFile(out,header,(DWORD)strlen(header),&n,NULL)&&n==strlen(header);
     for(int i=0;ok&&i<count;++i){
         char name[512],line[700];
@@ -181,14 +255,20 @@ static BOOL WriteReport(InstallContext*c,const PackageFile*files,int count,const
         int length=snprintf(line,sizeof line,"%s  %s\r\n",changed[i]==2?"COPIE":Preserve(files[i].name)?"CONSERVE":"IDENTIQUE",name);
         ok=length>0&&WriteFile(out,line,length,&n,NULL)&&n==(DWORD)length;
     }
+    for(int i=0;ok&&i<cleanup->count;i++){
+        char name[600],line[1400];
+        if(!WideCharToMultiByte(CP_UTF8,0,cleanup->items[i].name,-1,name,sizeof name,NULL,NULL)){ok=FALSE;break;}
+        int length=snprintf(line,sizeof line,"RETIRE  %s  -> obsolete-payloads/%s\r\n",name,name);
+        ok=length>0&&length<(int)sizeof line&&WriteFile(out,line,length,&n,NULL)&&n==(DWORD)length;
+    }
     if(ok)ok=FlushFileBuffers(out);
     CloseHandle(out);return ok;
 }
 BOOL InstallPackage(InstallContext*c){
     int count=0;const PackageFile*files=PackageFiles(c->variant,&count);BYTE *plan=calloc(count,1),*changed=calloc(count,1);
     wchar_t tempBase[MAX_PATH],temp[MAX_PATH]=L"",stage[MAX_PATH]=L"",backupRoot[MAX_PATH],dest[MAX_PATH],src[MAX_PATH],staged[MAX_PATH],old[MAX_PATH];
-    BOOL ok=FALSE,committing=FALSE;ULONGLONG needed=2*1024*1024;DWORD failure=0;
-    c->copied=c->preserved=c->unchanged=0;c->backup[0]=c->error[0]=0;c->rollbackIncomplete=FALSE;
+    BOOL ok=FALSE,committing=FALSE;ULONGLONG needed=2*1024*1024;DWORD failure=0;CleanupPlan cleanup={0};
+    c->copied=c->preserved=c->unchanged=c->retired=0;c->backup[0]=c->error[0]=0;c->rollbackIncomplete=FALSE;
     if(!plan||!changed){Error(c,L"Mémoire insuffisante.",ERROR_OUTOFMEMORY);goto out;}
     if(!ValidateDrive(c))goto out;
     for(int i=0;i<count;++i){
@@ -199,6 +279,7 @@ BOOL InstallPackage(InstallContext*c){
         }
         plan[i]=1;needed+=files[i].size;
     }
+    if(!CollectCleanup(c,files,count,&cleanup))goto out;
     ULARGE_INTEGER freeBytes;if(!GetDiskFreeSpaceExW(c->root,&freeBytes,NULL,NULL)||freeBytes.QuadPart<needed){Error(c,L"Espace libre insuffisant sur la carte SD (environ 40 Mo nécessaires).",ERROR_DISK_FULL);goto out;}
     Report(c,0,count*2,L"Préparation et vérification du pack intégré…",FALSE);
     DWORD tempLength=GetTempPathW(MAX_PATH,tempBase);
@@ -225,6 +306,16 @@ BOOL InstallPackage(InstallContext*c){
 #endif
     SYSTEMTIME time;GetLocalTime(&time);wchar_t prefix[64];swprintf(prefix,64,L"%04u%02u%02u-%02u%02u%02u-",time.wYear,time.wMonth,time.wDay,time.wHour,time.wMinute,time.wSecond);
     if(!PrivateDir(backupRoot,prefix,c->backup)){Error(c,L"Impossible de créer la sauvegarde.",GetLastError());goto rollback;}
+    for(int i=0;i<cleanup.count;i++){
+        RetiredPayload*entry=&cleanup.items[i];wchar_t backupName[MAX_PATH];
+        swprintf(backupName,MAX_PATH,L"obsolete-payloads/%ls",entry->name);
+        Report(c,count,count*2,L"Retrait et sauvegarde des anciens payloads Nova…",TRUE);
+        if(!SameDrive(c)||!SafePath(c->root,entry->name,FALSE,dest)||!SnapshotMatches(dest,entry)||!SafePath(c->backup,backupName,TRUE,old)){
+            Error(c,L"Un ancien payload ou la carte a changé. Restauration en cours.",ERROR_INVALID_DATA);goto rollback;
+        }
+        if(!MoveCommit(c,dest,old)){Error(c,L"Impossible de sauvegarder un ancien payload. Restauration en cours.",GetLastError());goto rollback;}
+        entry->moved=TRUE;++c->retired;
+    }
     for(int i=0;i<count;++i){
         if(!plan[i])continue;
         Report(c,count+i,count*2,files[i].name,TRUE);
@@ -248,7 +339,9 @@ BOOL InstallPackage(InstallContext*c){
             Error(c,L"Un fichier n'est pas conforme après la copie. Installation non validée ; restauration en cours.",ERROR_CRC);goto rollback;
         }
     }
-    if(!WriteReport(c,files,count,changed)){Error(c,L"Impossible d'enregistrer le rapport d'installation.",GetLastError());goto rollback;}
+    CleanupPlan remaining={0};BOOL cleaned=CollectCleanup(c,files,count,&remaining)&&remaining.count==0;free(remaining.items);
+    if(!cleaned){Error(c,L"Le nettoyage des anciens payloads n'est pas complet. Restauration en cours.",ERROR_INVALID_DATA);goto rollback;}
+    if(!WriteReport(c,files,count,changed,&cleanup)){Error(c,L"Impossible d'enregistrer le rapport d'installation.",GetLastError());goto rollback;}
     Report(c,count*2,count*2,L"Installation terminée. Les fichiers ont été vérifiés.",TRUE);ok=TRUE;goto out;
 rollback:
     for(int i=count-1;i>=0;--i){
@@ -259,10 +352,15 @@ rollback:
         }
         if(GetFileAttributesW(old)!=INVALID_FILE_ATTRIBUTES&&!MoveFileExW(old,dest,MOVEFILE_WRITE_THROUGH))c->rollbackIncomplete=TRUE;
     }
-    c->copied=0;
+    for(int i=cleanup.count-1;i>=0;i--){
+        RetiredPayload*entry=&cleanup.items[i];if(!entry->moved)continue;wchar_t backupName[MAX_PATH];
+        swprintf(backupName,MAX_PATH,L"obsolete-payloads/%ls",entry->name);
+        if(!SameDrive(c)||!SafePath(c->root,entry->name,TRUE,dest)||!SafePath(c->backup,backupName,FALSE,old)||!SnapshotMatches(old,entry)||!MoveFileExW(old,dest,MOVEFILE_WRITE_THROUGH))c->rollbackIncomplete=TRUE;
+    }
+    c->copied=c->retired=0;
 out:
     if(stage[0]&&SameDrive(c))RemoveTree(stage);
     if(temp[0])RemoveTree(temp);
     if(!ok&&committing&&c->rollbackIncomplete)wcscat(c->error,L"\r\nRestauration incomplète : conservez le dossier nova-backups pour récupérer les fichiers.");
-    free(plan);free(changed);return ok;
+    free(plan);free(changed);free(cleanup.items);return ok;
 }

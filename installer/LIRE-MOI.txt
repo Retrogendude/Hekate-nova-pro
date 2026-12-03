@@ -1,11 +1,16 @@
-HEKATE NOVA PRO v34.1 — INSTALLATEUR WINDOWS 1.7
+HEKATE NOVA PRO v34.1 — INSTALLATEUR WINDOWS 1.8
+3 décembre 2026
 
-Choisir la lettre de la carte SD et installer. Standard pour une console normale ; 8GB expérimental uniquement pour une console physiquement modifiée en RAM. Les 159 fichiers sont intégrés et vérifiés, sans téléchargement supplémentaire. L'installateur ne partitionne pas la carte et n'injecte pas de payload.
+Cette révision améliore l'installation ; le programme Nova reste en v34.1.
 
-Les configurations, appairages, fonds d'écran, icônes et polices personnels sont conservés. Les fichiers remplacés sont sauvegardés dans nova-backups. Utiliser le payload v34.1 fourni.
+- payload.bin à la racine est remplacé par le payload actuel, correspondant au choix Standard ou 8GB. Il est également fourni lors d'une nouvelle installation.
+- Les anciens payloads Hekate Nova reconnus par leur nom de version sont retirés de la racine et de bootloader/payloads. La version installée et sa variante choisie restent en place.
+- Les anciennes copies sont déplacées dans nova-backups/<installation>/obsolete-payloads en conservant leur chemin d'origine. Le précédent payload.bin est sauvegardé dans la même sauvegarde, à son emplacement relatif habituel.
+- Le rapport installation.txt indique les fichiers retirés (RETIRE), copiés, identiques et personnalisations conservées. En cas d'échec avant la validation finale, les fichiers remplacés et retirés sont restaurés.
+- Le nettoyage est limité à ces deux emplacements. Il ne parcourt pas les autres dossiers et ne retire pas les outils .bin d'autres projets, tels que fusee.bin. Les fichiers Hekate officiels ne sont pas assimilés à Nova.
 
-Réglages Nyx > Apparence > Disposition : choisir Tuiles, Carrousel, 5 tuiles verticales, Mosaïque, Panorama ou Dock console, puis Enregistrer et recharger. L'installation ne remplace pas la disposition enregistrée. Dans Dock console, choisir l'une des cinq icônes puis Ouvrir. Dans Mosaïque, l'assistant est la sixième tuile.
+Utilisation : lancer l'exécutable, choisir la lettre de la carte SD, garder Standard pour une console normale puis installer. Le choix 8GB expérimental est réservé à une console physiquement modifiée en RAM. Attendre la confirmation, puis éjecter la carte avec Windows. Aucun formatage requis ; aucune injection de payload effectuée par l'installateur.
 
-Les correctifs TV de v34.0.1 sont inclus. Pour une connexion automatique, garder la détection automatique du dock activée et sauvegardée dans les réglages TV / Dock.
+Réglages, appairages, emuMMC, jeux, fonds, icônes et polices personnels sont conservés. Les anciens fichiers restent récupérables dans nova-backups. La liste active des payloads n'affiche plus les anciennes versions Nova retirées.
 
-Compilation ARM, en-têtes et 168 contrôles d'interface LVGL réels réussis sur PC, dont clics et choix en attente. Huit langues et tailles de texte 20/30/36 vérifiées. Installation complète et empreintes Standard / 8GB testées dans des dossiers temporaires. Aucun accès à une SD physique ni essai HDMI sur console effectué ici. Tester les nouvelles dispositions sur console.
+Vérifications PC : 447 assertions natives avec extraction réelle des deux packs intégrés, comparaison des empreintes, remplacement de payload.bin Standard/8GB, nettoyage ciblé, sauvegardes, réinstallation, restauration après échec, fichiers verrouillés/lecture seule ou modifiés pendant l'installation, annulation et conservation des autres outils. Aucun accès à une carte SD physique effectué ici. Le payload et Nyx sont strictement identiques aux binaires publiés en v34.1.
